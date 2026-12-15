@@ -3705,7 +3705,7 @@ body{overflow-x:hidden}
    <div class="card hero trainHero productTrainHero"><div class="row spread"><div><div class="eyebrow trainSignatureLabel">IRON COACH · SESIÓN EN CURSO</div><h1 id="routineTitle" class="title"></h1><div class="trainMeta"><span id="sessionDuration" class="pill timePill">00:00</span><span id="trainReadiness" class="hidden"></span><span id="sessionProtocol" class="hidden"></span><span id="autosaveState" class="hidden">Guardado</span></div></div><button id="finishEarly" class="btn ghost slim trainExit" aria-label="Cancelar entrenamiento">Cancelar entrenamiento</button><button id="cycleRoutine" class="btn secondary slim hidden">Otra</button></div><p id="sessionCoach" class="hidden"></p></div>
    <button id="cancelWorkoutVisible" class="cancelWorkoutVisible" type="button"><span>×</span> Cancelar entrenamiento</button>
    <div id="trainMotivationBanner" class="trainMotivationBanner hidden"><span>⚡</span><b id="trainMotivationText"></b></div>
-   <div id="gymProgress" class="gymProgress"><div class="row spread"><div><strong id="gymProgressText">0/0 series</strong><div id="gymProgressSub" class="gymSub"></div></div><button id="rirQuickHelp" class="rirHelp">Ayuda</button></div><div class="bar"><i id="gymProgressFill"></i></div></div>
+   <div id="gymProgress" class="gymProgress"><div class="row spread"><div><strong id="gymProgressText">0/0 series</strong><div id="gymProgressSub" class="gymSub"></div><div id="gymWake117" class="gymSub" aria-live="polite"></div></div><button id="rirQuickHelp" class="rirHelp">Ayuda</button></div><div class="bar"><i id="gymProgressFill"></i></div></div>
    <div id="exerciseList"></div>
    <div id="goalFinisher" class="card goalFinisher hidden"></div>
    <div id="allDoneCard" class="card allDoneCard"><div class="finishOrb"><span>✓</span></div><h2>Sesión completa</h2><div id="allDoneMotivation" class="allDoneMotivation"></div><button id="finishWorkout" class="btn full">FINALIZAR</button></div>
@@ -4130,7 +4130,7 @@ window.addEventListener('error',e=>{
 window.addEventListener('unhandledrejection',()=>{
  const el=document.getElementById('appCrash');if(el)el.classList.add('show')
 });
-const BUILD='10.16 GYM · 2026.12.14';
+const BUILD='10.17 GYM · 2026.12.15';
 const DBKEY='ironCoachV3', AUTOKEY='ironCoachV3_autoBackup', DRAFTKEY='ironCoachDraftV20', INTAKE_VERSION=5, TUTORIAL_VERSION=13;
 const $=id=>document.getElementById(id);
 const DAYN=['Dom','Lun','Mar','Mié','Jue','Vie','Sáb'], DAYFULL=['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
@@ -4175,13 +4175,13 @@ const EX={
  pullover:{name:'Pullover en polea',muscle:'Dorsales',group:'espalda',inc:2.5,rest:75,failureSafe:true,tempo:'2–1–2',warm:'1 serie suave.',unit:'carga de la polea',altId:'pulldown',cues:['Torso estable.','Codos apenas flexionados.','Llevá los brazos hacia los muslos.','No conviertas el movimiento en un crunch.']},
  tbarrow:{name:'Remo T / máquina',muscle:'Espalda media',group:'espalda',inc:5,rest:105,failureSafe:true,tempo:'2–1–2',warm:'1–2 series progresivas.',unit:'carga total o de la máquina',altId:'chestrow',cues:['Torso estable.','Tirá con codos hacia atrás.','Pausa arriba.','Bajá sin perder control.']},
  machineincline:{name:'Press inclinado en máquina',muscle:'Pecho superior · tríceps',group:'pecho',inc:5,rest:105,failureSafe:true,tempo:'2–1–1',warm:'1–2 aproximaciones.',unit:'carga indicada por la máquina',altId:'incline',cues:['Ajustá el asiento para que las manijas queden a la altura correcta.','Escápulas estables.','Bajá controlado.','Empujá sin despegarte del respaldo.']},
- cablefly:{name:'Aperturas en polea',muscle:'Pecho',group:'pecho',inc:2.5,rest:75,failureSafe:true,tempo:'2–1–2',warm:'1 serie suave.',unit:'carga por lado',altId:'fly',cues:['Pecho estable.','Codos levemente flexionados.','Cerrá como un abrazo.','Volvé sin forzar el hombro.']},
+ cableflymid:{name:'Aperturas en poleas medias (horizontal)',muscle:'Pecho',group:'pecho',inc:2.5,rest:75,failureSafe:true,tempo:'2–1–2',warm:'1 serie suave.',unit:'carga por lado',altId:'fly',cues:['Poleas a la altura del pecho.','De pie, con codos semiflexionados.','Juntá las manos frente al pecho en trayectoria horizontal.','Volvé sin forzar el hombro.']},
  hammercurl:{name:'Curl martillo',muscle:'Bíceps · braquial',group:'brazos',inc:2,rest:75,failureSafe:true,tempo:'2–1–2',warm:'No hace falta si ya trabajaste espalda.',unit:'por mancuerna',altId:'curl',cues:['Agarre neutro.','Codos quietos.','No balancees el torso.','Bajá controlado.']},
  skullcrusher:{name:'Extensión de tríceps acostado',muscle:'Tríceps',group:'brazos',inc:2,rest:75,failureSafe:false,tempo:'2–1–2',warm:'1 serie suave.',unit:'carga total',altId:'overheadtri',cues:['Brazos estables.','Flexioná principalmente el codo.','No rebotes abajo.','Extendé sin perder posición.']},
  glutekickback:{name:'Patada de glúteo en polea',muscle:'Glúteos',group:'gluteos',inc:2.5,rest:60,failureSafe:true,tempo:'2–1–2',warm:'1 serie suave.',unit:'carga de la polea',altId:'hip',cues:['Pelvis quieta.','Extendé la cadera sin arquear la espalda.','Pausa atrás.','Volvé con control.']}
 };
 Object.assign(EX,{
- dbfly:{name:'Aperturas con mancuernas',muscle:'Pecho',group:'pecho',inc:1,rest:120,failureSafe:false,tempo:'2–1–2',warm:'Una serie liviana.',unit:'por mancuerna',altId:'cablefly',cues:['Codos ligeramente flexionados.','Baja solo hasta un estiramiento cómodo.','Sin rebotes ni dolor de hombro.']},
+ dbfly:{name:'Aperturas con mancuernas',muscle:'Pecho',group:'pecho',inc:1,rest:120,failureSafe:false,tempo:'2–1–2',warm:'Una serie liviana.',unit:'por mancuerna',altId:'cableflymid',cues:['Codos ligeramente flexionados.','Baja solo hasta un estiramiento cómodo.','Sin rebotes ni dolor de hombro.']},
  bbrow:{name:'Remo con barra',muscle:'Espalda · bíceps',group:'espalda',inc:2.5,rest:180,primary:true,failureSafe:false,tempo:'2–1–2',warm:'2 aproximaciones.',unit:'discos sin barra',altId:'dbrow',cues:['Cadera atrás y abdomen firme.','Lleva la barra hacia el abdomen.','No uses impulso.']},
  dbrow:{name:'Remo con mancuerna a una mano',muscle:'Espalda · bíceps',group:'espalda',inc:2,rest:150,failureSafe:false,tempo:'2–1–2',warm:'Una aproximación por lado.',unit:'por mancuerna',altId:'bbrow',cues:['Apoya una mano en el banco.','Mantén el tronco estable.','Registra las repeticiones por lado.']},
  dbsupported:{name:'Remo con mancuernas en banco inclinado',muscle:'Espalda · bíceps',group:'espalda',inc:2,rest:150,failureSafe:false,tempo:'2–1–2',warm:'Una aproximación.',unit:'por mancuerna',altId:'dbrow',cues:['Pecho apoyado en el banco.','Tira con los codos.','Baja con control.']},
@@ -4190,12 +4190,20 @@ Object.assign(EX,{
  dbpreacher:{name:'Curl predicador con mancuerna',muscle:'Bíceps',group:'brazos',inc:1,rest:120,failureSafe:false,tempo:'2–1–2',warm:'Una serie suave.',unit:'por mancuerna',altId:'curl',cues:['Brazo apoyado.','Extiende sin forzar el codo.','Evita el impulso.']},
  dbrear:{name:'Pájaros con mancuernas',muscle:'Deltoide posterior',group:'hombros',inc:1,rest:120,failureSafe:true,tempo:'2–1–2',warm:'Una serie suave.',unit:'por mancuerna',altId:'facepull',cues:['Tronco estable.','Codos ligeramente flexionados.','Evita el impulso.']}
 });
-const FOCUS_ALLOWED=new Set(['pushup','bench','squat','deadlift','ohp','shoulderpress','incline','pulldown','row','rdl','lateral','cablelateral','curl','cablecurl','triceps','overheadtri','cablecrunch','pallof','bulgarian','pullover','cablefly','hammercurl','skullcrusher','facepull','dbfly','bbrow','dbrow','dbsupported','bbhip','dbcalf','dbpreacher','dbrear']);
-const FOCUS_SWAP={chestpress:'bench',hack:'squat',legpress:'bulgarian',legcurl:'rdl',legext:'bulgarian',assistedpull:'pulldown',chestrow:'dbsupported',fly:'cablefly',pecdeck:'cablefly',abmachine:'cablecrunch',calves:'dbcalf',hip:'bbhip',rearfly:'dbrear',preacher:'dbpreacher',smithsquat:'squat',hipabduction:'bbhip',tbarrow:'bbrow',machineincline:'incline',glutekickback:'bbhip'};
+Object.assign(EX,{
+ cablefly:{...EX.cableflymid,name:'Aperturas en polea (historial sin variante)',cues:['Variante antigua no especificada.','Elegí una variante definida para las próximas sesiones.']},
+ cableflyhigh:{...EX.cableflymid,name:'Aperturas en poleas altas (de arriba hacia abajo)',altId:'cableflymid',cues:['Poleas por encima de los hombros.','Codos semiflexionados y torso estable.','Juntá las manos hacia delante y abajo, cerca del abdomen.','Volvé controlado sin forzar el hombro.']},
+ cableflylow:{...EX.cableflymid,name:'Aperturas en poleas bajas (de abajo hacia arriba)',altId:'cableflymid',cues:['Poleas cerca del piso.','Codos semiflexionados y torso estable.','Juntá las manos hacia delante y arriba, a la altura del pecho superior.','Evitá arquear la espalda o elevar los hombros.']}
+});
+const FOCUS_ALLOWED=new Set(['pushup','bench','squat','deadlift','ohp','shoulderpress','incline','pulldown','row','rdl','lateral','cablelateral','curl','cablecurl','triceps','overheadtri','cablecrunch','pallof','bulgarian','pullover','cableflymid','cableflyhigh','cableflylow','hammercurl','skullcrusher','facepull','dbfly','bbrow','dbrow','dbsupported','bbhip','dbcalf','dbpreacher','dbrear']);
+const FOCUS_SWAP={cablefly:'cableflymid',chestpress:'bench',hack:'squat',legpress:'bulgarian',legcurl:'rdl',legext:'bulgarian',assistedpull:'pulldown',chestrow:'dbsupported',fly:'cableflymid',pecdeck:'cableflymid',abmachine:'cablecrunch',calves:'dbcalf',hip:'bbhip',rearfly:'dbrear',preacher:'dbpreacher',smithsquat:'squat',hipabduction:'bbhip',tbarrow:'bbrow',machineincline:'incline',glutekickback:'bbhip'};
 for(const id of Object.keys(EX)){if(barbellExercise(id)){EX[id].unit='discos sin barra';EX[id].inc=Math.max(2.5,EX[id].inc||2.5)}}
 EX.skullcrusher.name='Extensión de tríceps acostado con barra';EX.hip.name='Empuje de cadera con barra';
-EX.pulldown.unit='carga de la polea';EX.row.unit='carga de la polea';EX.cablefly.unit='carga de la polea por lado';
+EX.pulldown.unit='carga de la polea';EX.row.unit='carga de la polea';for(const id of ['cablefly','cableflymid','cableflyhigh','cableflylow'])EX[id].unit='carga de la polea por lado';
 for(const id of FOCUS_ALLOWED){const x=EX[id];if(!x)continue;x.rest=['bench','squat','deadlift','rdl','ohp','bbrow'].includes(id)?180:['incline','shoulderpress','bulgarian','dbrow','dbsupported','bbhip','pulldown','row'].includes(id)?150:120;if(x.altId&&!FOCUS_ALLOWED.has(x.altId))x.altId=FOCUS_SWAP[x.altId]||null;}
+EX.cableflymid.altId='dbfly';
+const GYM_SETUP117={bench:'Banco plano con barra; bajá hacia el pecho.',squat:'Barra sobre la espalda; bajá en sentadilla controlada.',deadlift:'Barra desde el piso; extendé caderas y rodillas.',rdl:'De pie con barra; cadera hacia atrás y rodillas semiflexionadas.',dbsupported:'Banco inclinado, pecho apoyado; remá con una mancuerna en cada mano.',dbrow:'Una mano apoyada en banco; remá con la otra.',hammercurl:'De pie, mancuernas con agarre neutro (palmas enfrentadas).',skullcrusher:'Acostado en banco plano, barra; flexioná y extendé los codos.',pushup:'Manos en el piso; flexioná y extendé los brazos con cuerpo alineado.',dbpreacher:'Una mancuerna con el brazo apoyado en banco predicador.',cableflymid:'Poleas a la altura del pecho; juntá las manos frente al pecho.',cableflyhigh:'Poleas altas; juntá las manos hacia delante y abajo.',cableflylow:'Poleas bajas; juntá las manos hacia delante y arriba.',cablefly:'Variante histórica sin altura definida.',dbfly:'Banco plano, una mancuerna en cada mano.',incline:'Banco inclinado aprox. 30°; mancuernas.',ohp:'De pie, con barra; empujá verticalmente.',shoulderpress:'Sentado, con mancuernas; empujá verticalmente.',lateral:'De pie, mancuernas a los costados; elevá lateralmente.',cablelateral:'Polea baja, de pie, un brazo por vez; elevá hacia el costado.',curl:'De pie, con mancuernas y palmas hacia arriba.',cablecurl:'Polea baja, barra recta, palmas hacia arriba.',triceps:'Polea alta, cuerda; extendé los codos hacia abajo.',overheadtri:'Polea baja, cuerda, de espaldas a la máquina; extendé por encima de la cabeza.',pulldown:'Polea alta, barra larga, agarre prono; llevá al pecho.',row:'Polea baja, sentado, agarre neutro; tirá hacia el abdomen.',pullover:'Polea alta, de pie, brazos casi rectos; llevá las manos a los muslos.',facepull:'Polea a la altura de la cara, cuerda; tirá hacia la cara.',dbrear:'Mancuernas, torso inclinado; abrí los brazos hacia los costados.',cablecrunch:'Polea alta, cuerda, de rodillas; flexioná el tronco.',pallof:'Polea a la altura del pecho, de costado; extendé los brazos al frente.',dbcalf:'De pie con mancuernas; elevá los talones.',bulgarian:'Pie trasero sobre banco, mancuernas a los costados.',bbhip:'Barra sobre la cadera, espalda alta apoyada en banco.'};
+Object.assign(EX.curl,{name:'Curl de bíceps con mancuernas'});Object.assign(EX.lateral,{name:'Elevaciones laterales con mancuernas'});Object.assign(EX.ohp,{name:'Press militar de pie con barra'});Object.assign(EX.cablelateral,{name:'Elevación lateral unilateral en polea baja'});Object.assign(EX.cablecurl,{name:'Curl de bíceps en polea baja con barra'});Object.assign(EX.triceps,{name:'Tríceps en polea alta con cuerda (hacia abajo)'});Object.assign(EX.overheadtri,{name:'Tríceps en polea baja con cuerda (sobre la cabeza)'});Object.assign(EX.pullover,{name:'Pullover de pie en polea alta'});Object.assign(EX.dbfly,{name:'Aperturas con mancuernas en banco plano'});
 const TIERS=[['HIERRO','⬡',0],['BRONCE','◈',450],['PLATA','◇',850],['ORO','◆',1250],['PLATINO','✦',1650],['ESMERALDA','✧',2050],['DIAMANTE','⬢',2450],['MÁSTER','✶',2850],['GRAN MÁSTER','✹',3250],['CHALLENGER','♛',3650]];
 // El RP no alcanza por sí solo: las promociones importantes también exigen tiempo real, semanas cumplidas y datos suficientes.
 const RANK_GATES=[
@@ -4213,13 +4221,13 @@ const RANK_GATES=[
 
 // 10.11: coherent split templates, same movements in the return phase.
 const PERSONAL_PLAN=[
- {id:'personalUpper',name:'Torso A',focus:'Pecho · espalda · hombros · brazos',items:[['bench',3,6,10],['dbsupported',3,8,12],['ohp',2,8,12],['pulldown',2,8,12],['cablefly',2,10,15],['lateral',2,12,20],['dbrear',2,12,20],['curl',2,10,15],['triceps',2,10,15]]},
+ {id:'personalUpper',name:'Torso A',focus:'Pecho · espalda · hombros · brazos',items:[['bench',3,6,10],['dbsupported',3,8,12],['ohp',2,8,12],['pulldown',2,8,12],['cableflymid',2,10,15],['lateral',2,12,20],['dbrear',2,12,20],['curl',2,10,15],['triceps',2,10,15]]},
  {id:'personalLower',name:'Piernas A',focus:'Cuádriceps · posterior · glúteos · gemelos · abdomen',items:[['squat',3,6,10],['rdl',3,8,12],['bulgarian',2,8,12],['bbhip',2,8,12],['dbcalf',3,12,20],['cablecrunch',2,10,15]]},
  {id:'personalUpperB',name:'Torso B',focus:'Pecho · espalda · hombros · brazos',items:[['incline',3,8,12],['dbrow',3,8,12],['ohp',2,8,12],['pulldown',2,8,12],['dbfly',2,10,15],['cablelateral',2,12,20],['dbrear',2,12,20],['hammercurl',2,10,15],['overheadtri',2,10,15]]},
  {id:'personalLowerB',name:'Piernas B',focus:'Cuádriceps · posterior · glúteos · gemelos · abdomen',items:[['bulgarian',3,8,12],['rdl',3,8,12],['bbhip',2,8,12],['dbcalf',3,12,20],['cablecrunch',2,10,15],['pallof',1,10,15]]}
 ];
 const PERSONAL_PPL=[
- {id:'personalPushA',name:'Empuje A',focus:'Pecho · hombros · tríceps',items:[['bench',3,6,10],['incline',2,8,12],['ohp',2,8,12],['cablefly',2,10,15],['lateral',2,12,20],['triceps',3,10,15]]},
+ {id:'personalPushA',name:'Empuje A',focus:'Pecho · hombros · tríceps',items:[['bench',3,6,10],['incline',2,8,12],['ohp',2,8,12],['cableflymid',2,10,15],['lateral',2,12,20],['triceps',3,10,15]]},
  {id:'personalPullA',name:'Tirón A',focus:'Espalda · deltoides posteriores · bíceps',items:[['pulldown',3,8,12],['dbrow',3,8,12],['dbsupported',2,8,12],['dbrear',2,12,20],['curl',3,10,15],['hammercurl',2,10,15]]},
  {...PERSONAL_PLAN[1]},
  {id:'personalPushB',name:'Empuje B',focus:'Pecho · hombros · tríceps',items:[['incline',3,8,12],['bench',2,6,10],['ohp',2,8,12],['dbfly',2,10,15],['cablelateral',2,12,20],['overheadtri',3,10,15]]},
@@ -4609,7 +4617,7 @@ const STIMULUS={
  curl:{biceps:1},cablecurl:{biceps:1},preacher:{biceps:1},triceps:{triceps:1},overheadtri:{triceps:1},
  squat:{piernas:1,gluteos:.5},hack:{piernas:1,gluteos:.5},legpress:{piernas:1,gluteos:.5},legext:{piernas:1},
  deadlift:{posterior:1,gluteos:.5,espalda:.5},rdl:{posterior:1,gluteos:.5},legcurl:{posterior:1},hip:{gluteos:1,posterior:.5},
- calves:{pantorrillas:1},cablecrunch:{core:1},abmachine:{core:1},pallof:{core:1},smithsquat:{piernas:1,gluteos:.5},bulgarian:{piernas:1,gluteos:.7},hipabduction:{gluteos:1},pullover:{espalda:1},tbarrow:{espalda:1,biceps:.5},machineincline:{pecho:1,triceps:.5},cablefly:{pecho:1},hammercurl:{biceps:1},skullcrusher:{triceps:1},glutekickback:{gluteos:1}
+ calves:{pantorrillas:1},cablecrunch:{core:1},abmachine:{core:1},pallof:{core:1},smithsquat:{piernas:1,gluteos:.5},bulgarian:{piernas:1,gluteos:.7},hipabduction:{gluteos:1},pullover:{espalda:1},tbarrow:{espalda:1,biceps:.5},machineincline:{pecho:1,triceps:.5},cableflymid:{pecho:1},hammercurl:{biceps:1},skullcrusher:{triceps:1},glutekickback:{gluteos:1}
 };
 Object.assign(STIMULUS,{dbfly:{pecho:1},bbrow:{espalda:1,biceps:.5},dbrow:{espalda:1,biceps:.5},dbsupported:{espalda:1,biceps:.5},bbhip:{gluteos:1,posterior:.5},dbcalf:{pantorrillas:1},dbpreacher:{biceps:1},dbrear:{hombros:1,espalda:.5}});
 function stimulusProfile(id){const p=STIMULUS[id];if(p)return p;const g=EX[id]?.group;return g?{[g]:1}:{}}
@@ -4650,7 +4658,7 @@ function adaptiveVolumeSignal(id,idx=0,sess=currentSession()){
  return 'hold'
 }
 function priorityGroupMatch(group){const p=db.profile.priority||'balanced';if(p==='balanced')return false;if(p==='chest')return group==='pecho';if(p==='back')return group==='espalda';if(p==='shoulders')return group==='hombros';if(p==='arms')return ['brazos','biceps','triceps'].includes(group);if(p==='legs')return ['piernas','posterior','gluteos','pantorrillas'].includes(group);if(p==='glutes')return group==='gluteos';return false}
-function limitationConflict(id){const ls=db.profile.limitations||[],map={shoulder:['bench','chestpress','ohp','shoulderpress','incline','machineincline','lateral','cablelateral','fly','cablefly','pecdeck','rearfly','facepull'],knee:['squat','smithsquat','bulgarian','hack','legpress','legext'],back:['deadlift','rdl','squat','smithsquat','row','tbarrow'],elbow:['bench','ohp','shoulderpress','curl','cablecurl','preacher','hammercurl','triceps','overheadtri','skullcrusher']};return ls.some(l=>(map[l]||[]).includes(id))}
+function limitationConflict(id){const ls=db.profile.limitations||[],map={shoulder:['bench','chestpress','ohp','shoulderpress','incline','machineincline','lateral','cablelateral','fly','cableflymid','pecdeck','rearfly','facepull'],knee:['squat','smithsquat','bulgarian','hack','legpress','legext'],back:['deadlift','rdl','squat','smithsquat','row','tbarrow'],elbow:['bench','ohp','shoulderpress','curl','cablecurl','preacher','hammercurl','triceps','overheadtri','skullcrusher']};return ls.some(l=>(map[l]||[]).includes(id))}
 function baseStartFactor(){const l=effectiveLayoff();return l==='active'?.92:l==='2-4w'?.82:l==='1-3m'?.70:l==='3-6m'?.60:.50}
 function startFactor(){const b=baseStartFactor(),p=returnProgress();return Math.min(.92,b+(.92-b)*p)}
 function returnRir(){const l=effectiveLayoff(),p=returnProgress();if(l==='active'||p>=1)return '1–2';if(phaseInfo().kind==='bridge')return '3–4';if(p<.34)return '3–4';if(p<.67)return '2–3';return '2'}
@@ -5003,7 +5011,7 @@ const EXERCISE_EQUIVALENTS={
  pullover:['pulldown','chestrow'],
  tbarrow:['chestrow','row'],
  machineincline:['incline','chestpress'],
- cablefly:['fly','pecdeck'],
+ cableflymid:['cableflyhigh','cableflylow','dbfly'],cableflyhigh:['cableflymid','cableflylow','dbfly'],cableflylow:['cableflymid','cableflyhigh','dbfly'],
  hammercurl:['curl','cablecurl'],
  skullcrusher:['overheadtri','triceps'],
  glutekickback:['hip','hipabduction']
@@ -5021,7 +5029,7 @@ function exerciseMotionKind(id){
  if(['deadlift','rdl','hip','glutekickback'].includes(id))return 'hinge';
  if(['curl','cablecurl','preacher','hammercurl','triceps','overheadtri','skullcrusher'].includes(id))return 'arm';
  if(['legcurl','legext'].includes(id))return 'leg';
- if(['lateral','cablelateral','rearfly','facepull','fly','cablefly','pecdeck','hipabduction'].includes(id))return 'isolation';
+ if(['lateral','cablelateral','rearfly','facepull','fly','cableflymid','cableflyhigh','cableflylow','cablefly','pecdeck','hipabduction'].includes(id))return 'isolation';
  if(['cablecrunch','abmachine','pallof'].includes(id))return 'core';
  if(id==='calves')return 'calf';
  return 'press'
@@ -5057,7 +5065,7 @@ function poseFigure(kind,finish=false){
 }
 function activationProfile(id){
  const g=directGroup(id)||EX[id]?.group||'';
- if(['bench','chestpress','incline','machineincline','fly','cablefly','pecdeck'].includes(id)||g==='pecho')return {main:['chest'],secondary:['frontShoulder','triceps']};
+ if(['bench','chestpress','incline','machineincline','fly','cableflymid','pecdeck'].includes(id)||g==='pecho')return {main:['chest'],secondary:['frontShoulder','triceps']};
  if(['ohp','shoulderpress','lateral','cablelateral','rearfly','facepull'].includes(id)||g==='hombros')return {main:['shoulders'],secondary:['triceps','upperback']};
  if(['pulldown','assistedpull','row','chestrow','tbarrow','pullover'].includes(id)||g==='espalda')return {main:['lats','upperback'],secondary:['biceps','rearShoulder']};
  if(['squat','smithsquat','hack','legpress','legext','bulgarian'].includes(id)||g==='piernas')return {main:['quads'],secondary:['glutes','calves']};
@@ -5967,7 +5975,7 @@ function renderGoalFinisher(){
 function weightMeta(id){
  if(barbellExercise(id))return {target:'kg en discos',input:'KG EN DISCOS',note:'Sumá los discos de ambos lados. No cuentes la barra.'};
  const u=String(EX[id]?.unit||'').toLowerCase();
- if(id==='cablefly')return {target:'kg por lado',input:'KG POR LADO',note:'Registra los kilos de una polea.'};
+ if(['cablefly','cableflymid','cableflyhigh','cableflylow'].includes(id))return {target:'kg por lado',input:'KG POR LADO',note:'Registra los kilos de una polea.'};
  if(u==='por mancuerna')return {target:'kg c/u',input:'KG POR MANCUERNA',note:'Anotá el peso de UNA mancuerna.'};
  if(u.includes('por mancuerna o carga de máquina'))return {target:'kg c/u / máquina',input:'KG C/U O MÁQUINA',note:'Mancuernas: anotá UNA. Máquina: anotá lo que marca.'};
  if(u.includes('total de barra/máquina o por mancuerna'))return {target:'kg según variante',input:'KG SEGÚN VARIANTE',note:'Mancuerna: una sola. Barra: solo discos. Máquina: lo que marca.'};
@@ -6050,12 +6058,12 @@ function renderTrainSafe(restore=true){
 let workoutStartLock=false;
 function startWorkoutFromHome(){
  if(!splitStartAllowed())return;
- primeAlarmAudio();requestGymWakeLock();
+ primeAlarmAudio();
  if(!draft()&&db.logs.length&&daysSinceTraining()===0&&!confirm('Ya registraste una sesión hoy. ¿Quieres entrenar de nuevo?'))return;
  if(workoutStartLock)return;
 
  workoutStartLock=true;document.body.classList.add('trainingMode');document.body.dataset.page='train';document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id==='train'));document.querySelectorAll('.navbtn').forEach(x=>x.classList.remove('active'));window.scrollTo({top:0,behavior:'auto'});
- const ok=renderTrainSafe(true);if(!ok){workoutStartLock=false;return}setTimeout(()=>workoutStartLock=false,350)
+ const ok=renderTrainSafe(true);if(!ok){workoutStartLock=false;return}requestGymWakeLock();setTimeout(()=>workoutStartLock=false,350)
 }
 function renderTrain(restore=true){
  const sess=currentSession(),ph=phaseInfo();if(!restore)sessionPreferenceAsked=false;allDoneRewardShown=false;livePrCelebrated=new Set();
@@ -6074,7 +6082,7 @@ function renderTrain(restore=true){
 
   const methodLine=q.protocol==='HIT SELECTIVO'?'Heavy Duty · última serie según rendimiento':q.protocol==='FALLO SELECTIVO'?'Fallo selectivo · según rendimiento':sess.intensity==='benchPushup'&&q.id==='bench'?'Última serie + flexiones':q.id==='pushup'?'Sin descanso tras la banca':techPair?`${techPair.kind} · ${techPair.role==='A'?`después va ${EX[techPair.pairId].name}`:`descansá ${fmtRest(techPair.rest)} al terminar`}`:hasDrop?'Drop set al terminar las series normales':'';
   card.innerHTML=`<div class="simpleExerciseHead"><div><div class="muscle">EJERCICIO ${idx+1}/${sess.items.length}</div><h3 class="exname">${x.name}</h3></div>${methodLine?`<span class="simpleMethodBadge">${methodLine}</span>`:''}</div>
-  <div class="setHistory"></div><div class="liveDecision"></div><div class="sets"></div>
+  <div class="gymSetup117" style="font-size:14px;line-height:1.45;color:#c7c9d8;margin:6px 0 12px">${GYM_SETUP117[q.id]||''}</div><div class="setHistory"></div><div class="liveDecision"></div><div class="sets"></div>
   <div class="painActions"><b>Dolor raro registrado.</b><div class="safeNote">No sigas cargando este movimiento hoy.</div><div class="row"><button class="btn ghost" data-skip-exercise="1">Saltar ejercicio</button></div></div>
   <details class="gymOptions"><summary>Opciones</summary><div class="gymOptionButtons"><button class="btn ghost slim occupiedBtn" data-defer-exercise="1">Máquina ocupada</button><button class="btn ghost slim unavailableBtn" data-unavailable-exercise="1">No está disponible</button>${exerciseCandidates(q.id).length?`<button class="btn ghost slim" data-substitute="${originalId}">Cambiar ejercicio</button>`:''}</div></details>
   <details class="detailsBox gymTechnique"><summary>Técnica</summary><button class="techDemoBtn" type="button" data-exercise-demo="${q.id}">VER TÉCNICA</button><ul class="cues">${(x.cues||[]).map(c=>`<li>${c}</li>`).join('')}<li><b>Calentamiento:</b> ${warmupPlan(q.id,q.weight)}</li></ul></details>`;
@@ -6549,11 +6557,18 @@ function applyDraft(d){for(const exd of d.exercises||[]){const card=[...$('exerc
 let sessionStarted=0,sessionClockInt=null;function startSessionClock(){if(!sessionStarted)sessionStarted=Date.now();clearInterval(sessionClockInt);sessionClockInt=setInterval(()=>{const s=Math.floor((Date.now()-sessionStarted)/1000);if(document.hidden||!document.querySelector('#train.active'))return;$('sessionDuration').textContent=String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')},1000)}
 let restEnd=0,restInt=null,restDuration=0,restName='',wakeLockSentinel=null,restAlarmFired=false;
 const RESTKEY='ironCoachRestV1';
+let gymWakePending=null,gymWakeEpoch=0;
+function gymWakeWanted(){return !!db?.profile?.keepAwake&&document.visibilityState==='visible'&&document.body.dataset.page==='train'}
+function gymWakeStatus(){const el=$('gymWake117');if(!el)return;el.textContent=!db.profile.keepAwake?'Pantalla: bloqueo normal':wakeLockSentinel&&!wakeLockSentinel.released?'Pantalla activa durante el entrenamiento':!('wakeLock' in navigator)?'Pantalla: bloqueo normal de iOS':'Pantalla: iOS puede bloquearla';}
 async function requestGymWakeLock(){
- if(!db?.profile?.keepAwake||document.visibilityState!=='visible'||!('wakeLock' in navigator))return false;
- try{if(wakeLockSentinel&&!wakeLockSentinel.released)return true;wakeLockSentinel=await navigator.wakeLock.request('screen');return true}catch(e){return false}
+ if(!gymWakeWanted()||!('wakeLock' in navigator)){gymWakeStatus();return false;}
+ if(wakeLockSentinel&&!wakeLockSentinel.released){gymWakeStatus();return true;}
+ if(gymWakePending)return gymWakePending;
+ const epoch=gymWakeEpoch;
+ const promise=(async()=>{try{const lock=await navigator.wakeLock.request('screen');if(epoch!==gymWakeEpoch||!gymWakeWanted()){await lock.release();return false;}wakeLockSentinel=lock;lock.addEventListener('release',()=>{if(wakeLockSentinel===lock)wakeLockSentinel=null;gymWakeStatus();});return true;}catch(e){return false;}finally{gymWakeStatus();}})();
+ gymWakePending=promise;try{return await promise;}finally{if(gymWakePending===promise)gymWakePending=null;}
 }
-async function releaseGymWakeLock(){try{if(wakeLockSentinel&&!wakeLockSentinel.released)await wakeLockSentinel.release()}catch(e){}wakeLockSentinel=null}
+async function releaseGymWakeLock(){gymWakeEpoch++;gymWakePending=null;const lock=wakeLockSentinel;wakeLockSentinel=null;try{if(lock&&!lock.released)await lock.release()}catch(e){}gymWakeStatus();}
 function primeAlarmAudio(){try{ironAudioCtx=ironAudioCtx||new (window.AudioContext||window.webkitAudioContext)();if(ironAudioCtx.state==='suspended')ironAudioCtx.resume()}catch(e){}}
 function playRestAlarm(){
  try{
@@ -6583,8 +6598,10 @@ function skipRestTimer(){clearRestTimerState();$('restBar').classList.add('hidde
 function restoreRestTimer(){
  try{const x=JSON.parse(localStorage.getItem(RESTKEY)||'null');if(!x?.end)return;restEnd=+x.end||0;restDuration=+x.duration||0;restName=x.name||'Siguiente serie';restAlarmFired=!!x.fired;if(restEnd>Date.now()){restAlarmFired=false;$('restExercise').textContent=restName;$('restBar').classList.remove('hidden');tickRest();clearInterval(restInt);restInt=setInterval(tickRest,1000)}else if(Date.now()-restEnd<10*60*1000&&document.querySelector('#train.active')){restAlarmFired=false;finishRestAlarm()}else clearRestTimerState()}catch(e){clearRestTimerState()}
 }
-document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){if(document.querySelector('#train.active'))requestGymWakeLock();if(restEnd)tickRest()}});
-window.addEventListener('focus',()=>{if(restEnd)tickRest()});
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){if(restEnd)tickRest();requestGymWakeLock()}else releaseGymWakeLock()});
+window.addEventListener('focus',()=>{if(restEnd)tickRest();requestGymWakeLock()});
+window.addEventListener('pageshow',()=>{if(restEnd)tickRest();requestGymWakeLock()});
+window.addEventListener('pagehide',releaseGymWakeLock);
 function validateSet(card,row){
  const raw=row.querySelector('.w').value,w=+raw,r=+row.querySelector('.reps').value||0,rir=+row.querySelector('.rir').value;if(card.dataset.blocked==='1'){toast('Ejercicio detenido por dolor. Selecciona una alternativa sin molestias.');return false;}if(!Number.isFinite(w)||w<0||!Number.isInteger(r)||r<=0||(card.dataset.id!=='pushup'&&(!raw.trim()||!recordedLoad(card.dataset.id,w)))){toast('Anotá el peso que usaste y las reps de ESTA serie.');return false}
  if(r>50||w>800||rir<0||rir>5)return confirm(`Ese dato parece raro (${formatWeight(card.dataset.id,w)} × ${r} reps). ¿Guardar igual?`);
@@ -6722,13 +6739,13 @@ function showTrainingMotivationOnce(){
 
 function go(page){
  if(page==='train'&&!splitStartAllowed())return;
- if(page==='train'){primeAlarmAudio();requestGymWakeLock()}else if(document.querySelector('#train.active'))releaseGymWakeLock();
+ if(page==='train'){primeAlarmAudio()}else if(document.querySelector('#train.active'))releaseGymWakeLock();
  document.body.classList.toggle('trainingMode',page==='train');
  document.body.dataset.page=page;
  document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id===page));
  const navPage=['rank','trophies'].includes(page)?'profile':page;
  document.querySelectorAll('.navbtn').forEach(x=>x.classList.toggle('active',x.dataset.page===navPage));
- if(page==='train'){renderTrainSafe(true)}
+ if(page==='train'){if(renderTrainSafe(true))requestGymWakeLock()}
  if(page==='plan')renderPlan();
  if(page==='progress')renderProgress();
  if(page==='profile')renderProfile();
@@ -7249,11 +7266,11 @@ body.simple109Quiet *,body.simple109Quiet *::before,body.simple109Quiet *::after
 </style><script>
 (()=>{
 const E=id=>document.getElementById(id),N=(tag,txt,cls)=>{const e=document.createElement(tag);if(txt!==undefined)e.textContent=txt;if(cls)e.className=cls;return e};
-const home=N('div');home.id='gymHome113';home.innerHTML=`<div class="g113top"><small>IRON COACH</small><button class="g113gear" id="g113settingsBtn">Ajustes</button></div><div class="g113muted">PRÓXIMO ENTRENAMIENTO</div><h1 id="g113name"></h1><div id="g113note" class="g113muted"></div><div class="g113card"><b>Rutina</b><ul class="g113list" id="g113routine"></ul></div><button id="g113start" class="g113button">ENTRENAR</button><button id="g113discard" class="g113button g113secondary g113hidden">Descartar sesión</button><div class="g113footer">10.16 · GYM</div>`;E('home').append(home);
+const home=N('div');home.id='gymHome113';home.innerHTML=`<div class="g113top"><small>IRON COACH</small><button class="g113gear" id="g113settingsBtn">Ajustes</button></div><div class="g113muted">PRÓXIMO ENTRENAMIENTO</div><h1 id="g113name"></h1><div id="g113note" class="g113muted"></div><div class="g113card"><b>Rutina</b><ul class="g113list" id="g113routine"></ul></div><button id="g113start" class="g113button">ENTRENAR</button><button id="g113discard" class="g113button g113secondary g113hidden">Descartar sesión</button><div class="g113footer">10.17 · GYM</div>`;E('home').append(home);
 const p=N('div');p.id='gymProgress113';p.innerHTML=`<div class="g113top"><small>IRON COACH</small></div><h1>Progreso</h1><div class="g113card"><div id="g113verdict" class="g113status">Sin datos suficientes</div><div id="g113verdictNote" class="g113muted"></div><div class="g113twocol" style="margin-top:12px"><div><strong id="g113sessions">0</strong><small>Sesiones totales</small></div><div><strong id="g113sets">0</strong><small>Series · 7 días</small></div></div></div><div class="g113card"><b>Ejercicios principales</b><div class="g113muted" style="margin-top:5px">Tocá un ejercicio para ver su evolución.</div><div id="g113trends"></div><details id="g114other" style="margin-top:12px"><summary>Otros ejercicios</summary><div id="g114otherRows"></div></details></div><div class="g113card"><b>Historial de cargas</b><select class="g113select" id="g113exercise" aria-label="Ejercicio"></select><div id="g114chart"></div><div id="g113history"></div></div><details class="g113card"><summary>Peso corporal (opcional)</summary><div class="g113muted" id="g113bw"></div><div class="row" style="margin-top:10px"><input id="g113bwInput" type="number" inputmode="decimal" step="0.1" placeholder="kg"><button class="g113gear" id="g113bwSave">Guardar</button></div></details>`;E('progress').append(p);
 const actions=N('div');actions.id='gym113actions';actions.innerHTML='<button class="g113button g113secondary" id="g113partial">Finalizar / guardar</button><button class="g113button g113secondary" id="g113cancel">Cancelar</button>';E('gymProgress').after(actions);E('g113partial').onclick=finishWorkoutNow;E('g113cancel').onclick=abortWorkout;
-const settings=N('div');settings.id='gym113settings';settings.innerHTML=`<div class="g113card"><div class="g113top"><h2>Ajustes</h2><button id="g113close" class="g113gear">Cerrar</button></div><label>Tiempo disponible<select id="g113minutes"><option value="30">30 min</option><option value="45">45 min</option><option value="60">60 min</option><option value="75">75 min</option><option value="90">90 min</option></select></label><label><input type="checkbox" id="g113timer"> Temporizador de descanso</label><label><input type="checkbox" id="g113sound"> Sonido</label><button class="g113button" id="g113save">Guardar</button><button class="g113button g113secondary" id="g113backup">Exportar copia</button><button class="g113button g113secondary" id="g113import">Importar copia</button><input type="file" id="g113file" accept=".json,application/json" hidden><button class="g113button g113secondary" id="g113update">Buscar actualización</button></div>`;document.body.append(settings);
-E('g113settingsBtn').onclick=()=>{E('g113minutes').value=String(db.profile.sessionMinutes||75);E('g113timer').checked=!!db.profile.timerEnabled;E('g113sound').checked=!!db.profile.soundEnabled;settings.classList.add('open')};E('g113close').onclick=()=>settings.classList.remove('open');E('g113save').onclick=()=>{if(!draft())db.profile.sessionMinutes=+E('g113minutes').value;db.profile.timerEnabled=E('g113timer').checked;db.profile.soundEnabled=E('g113sound').checked;save();settings.classList.remove('open');renderAll();toast('Ajustes guardados')};E('g113backup').onclick=exportBackup;E('g113import').onclick=()=>E('g113file').click();E('g113file').onchange=e=>{if(confirm('¿Importar esta copia? Reemplazará los datos actuales.'))importBackup(e);else e.target.value=''};E('g113update').onclick=()=>E('checkUpdateNow').click();
+const settings=N('div');settings.id='gym113settings';settings.innerHTML=`<div class="g113card"><div class="g113top"><h2>Ajustes</h2><button id="g113close" class="g113gear">Cerrar</button></div><label>Tiempo disponible<select id="g113minutes"><option value="30">30 min</option><option value="45">45 min</option><option value="60">60 min</option><option value="75">75 min</option><option value="90">90 min</option></select></label><label><input type="checkbox" id="g113timer"> Temporizador de descanso</label><label><input type="checkbox" id="g113sound"> Sonido</label><label><input type="checkbox" id="g113awake"> Mantener pantalla encendida al entrenar</label><button class="g113button" id="g113save">Guardar</button><button class="g113button g113secondary" id="g113backup">Exportar copia</button><button class="g113button g113secondary" id="g113import">Importar copia</button><input type="file" id="g113file" accept=".json,application/json" hidden><button class="g113button g113secondary" id="g113update">Buscar actualización</button></div>`;document.body.append(settings);
+E('g113settingsBtn').onclick=()=>{E('g113minutes').value=String(db.profile.sessionMinutes||75);E('g113timer').checked=!!db.profile.timerEnabled;E('g113sound').checked=!!db.profile.soundEnabled;E('g113awake').checked=!!db.profile.keepAwake;settings.classList.add('open')};E('g113close').onclick=()=>settings.classList.remove('open');E('g113save').onclick=()=>{if(!draft())db.profile.sessionMinutes=+E('g113minutes').value;db.profile.timerEnabled=E('g113timer').checked;db.profile.soundEnabled=E('g113sound').checked;db.profile.keepAwake=E('g113awake').checked;save();if(!db.profile.keepAwake)releaseGymWakeLock();settings.classList.remove('open');renderAll();toast('Ajustes guardados')};E('g113backup').onclick=exportBackup;E('g113import').onclick=()=>E('g113file').click();E('g113file').onchange=e=>{if(confirm('¿Importar esta copia? Reemplazará los datos actuales.'))importBackup(e);else e.target.value=''};E('g113update').onclick=()=>E('checkUpdateNow').click();
 E('g113start').onclick=startWorkoutFromHome;E('g113discard').onclick=()=>{if(confirm('¿Descartar la sesión sin guardar?')){clearDraft();skipRestTimer();sessionStarted=0;sessionOverrides={};manualRoutine=null;renderAll()}};
 E('g113bwSave').onclick=()=>{E('newBW').value=E('g113bwInput').value;addBodyweight();E('g113bwInput').value=''};
 // Use comparable sets from the current gym. RIR-adjusted performance is an estimate, not a measurement of muscle size.

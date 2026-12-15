@@ -1,4 +1,4 @@
-const CACHE='iron-coach-shell-v10-16';
+const CACHE='iron-coach-shell-v10-17';
 const SHELL=['./index.html','./manifest.webmanifest','./apple-touch-icon.png','./icon-192.png','./icon-512.png','./favicon-32.png'];
 self.addEventListener('install',e=>{e.waitUntil((async()=>{const c=await caches.open(CACHE);await c.addAll(SHELL.map(x=>new Request(x,{cache:'reload'})));await self.skipWaiting()})());});
 self.addEventListener('activate',e=>{e.waitUntil((async()=>{const keys=await caches.keys();await Promise.all(keys.filter(k=>k.startsWith('iron-coach-shell-')&&k!==CACHE).map(k=>caches.delete(k)));await self.clients.claim()})());});
