@@ -4130,7 +4130,7 @@ window.addEventListener('error',e=>{
 window.addEventListener('unhandledrejection',()=>{
  const el=document.getElementById('appCrash');if(el)el.classList.add('show')
 });
-const BUILD='10.27 GYM · 2026.12.18';
+const BUILD='10.28 GYM · 2026.12.21';
 const DBKEY='ironCoachV3', AUTOKEY='ironCoachV3_autoBackup', DRAFTKEY='ironCoachDraftV20', INTAKE_VERSION=5, TUTORIAL_VERSION=13;
 const $=id=>document.getElementById(id);
 const DAYN=['Dom','Lun','Mar','Mié','Jue','Vie','Sáb'], DAYFULL=['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
@@ -4204,9 +4204,21 @@ EX.pulldown.unit='carga de la polea';EX.row.unit='carga de la polea';for(const i
 for(const id of FOCUS_ALLOWED){const x=EX[id];if(!x)continue;x.rest=['bench','squat','deadlift','rdl','ohp','bbrow'].includes(id)?180:['incline','shoulderpress','bulgarian','dbrow','dbsupported','bbhip','pulldown','row'].includes(id)?150:120;if(x.altId&&!FOCUS_ALLOWED.has(x.altId))x.altId=FOCUS_SWAP[x.altId]||null;}
 EX.cableflymid.altId='dbfly';EX.legcurl.name='Curl femoral en máquina';EX.legext.name='Extensión de cuádriceps en máquina';
 const GYM_SETUP117={floor25:'Boca arriba, pies apoyados. Elevá los omóplatos sin tirar del cuello.',bench:'Banco plano con barra; bajá hacia el pecho.',squat:'Barra sobre la espalda; bajá en sentadilla controlada.',deadlift:'Barra desde el piso; extendé caderas y rodillas.',rdl:'De pie con barra; cadera hacia atrás y rodillas semiflexionadas.',dbsupported:'Banco inclinado, pecho apoyado; remá con una mancuerna en cada mano.',dbrow:'Una mano apoyada en banco; remá con la otra.',hammercurl:'De pie, mancuernas con agarre neutro (palmas enfrentadas).',skullcrusher:'Acostado en banco plano, barra; flexioná y extendé los codos.',pushup:'Manos en el piso; flexioná y extendé los brazos con cuerpo alineado.',dbpreacher:'Una mancuerna con el brazo apoyado en banco predicador.',cableflymid:'Poleas a la altura del pecho; juntá las manos frente al pecho.',cableflyhigh:'Poleas altas; juntá las manos hacia delante y abajo.',cableflylow:'Poleas bajas; juntá las manos hacia delante y arriba.',cablefly:'Variante histórica sin altura definida.',dbfly:'Banco plano, una mancuerna en cada mano.',incline:'Banco inclinado aprox. 30°; mancuernas.',ohp:'De pie, con barra; empujá verticalmente.',shoulderpress:'Sentado, con mancuernas; empujá verticalmente.',lateral:'De pie, mancuernas a los costados; elevá lateralmente.',cablelateral:'Polea baja, de pie, un brazo por vez; elevá hacia el costado.',curl:'De pie, con mancuernas y palmas hacia arriba.',cablecurl:'Polea baja, barra recta, palmas hacia arriba.',triceps:'Polea alta, cuerda; extendé los codos hacia abajo.',overheadtri:'Polea baja, cuerda, de espaldas a la máquina; extendé por encima de la cabeza.',pulldown:'Polea alta, barra larga, agarre prono un poco más ancho que los hombros; llevá al pecho.',row:'Polea baja, sentado, agarre neutro; tirá hacia el abdomen.',pullover:'Polea alta, de pie, brazos casi rectos; llevá las manos a los muslos.',facepull:'Polea a la altura de la cara, cuerda; tirá hacia la cara.',dbrear:'Mancuernas, torso inclinado; abrí los brazos hacia los costados.',cablecrunch:'Polea alta, cuerda, de rodillas; flexioná el tronco.',pallof:'Polea a la altura del pecho, de costado; extendé los brazos al frente.',dbcalf:'De pie con mancuernas; elevá los talones.',bulgarian:'Pie trasero sobre banco, mancuernas a los costados.',bbhip:'Barra sobre la cadera, espalda alta apoyada en banco.',legcurl:'Máquina de curl femoral, flexioná las rodillas; conservá la misma variante para comparar cargas.',legext:'Máquina sentada, eje alineado con tus rodillas; extendé con control.'};
+Object.assign(GYM_SETUP117,{
+ bench:'Banco plano. Bajá la barra con control y subí sin rebote.',
+ squat:'Barra en la espalda. Bajá con control hasta tu profundidad cómoda.',
+ incline:'Banco a unos 30°. Bajá las mancuernas con control, sin rebote.',
+ rdl:'Barra cerca de las piernas, rodillas semiflexionadas. Llevá la cadera atrás sin redondear la espalda.',
+ bbhip:'Espalda alta en el banco, barra en la cadera. Extendé la cadera sin arquear la espalda.',
+ dbsupported:'Pecho apoyado en banco inclinado. Remá sin despegarte y bajá con control.',
+ pulldown:'Barra larga, palmas al frente, algo más ancho que los hombros. Llevá al pecho sin balancearte.',
+ curl:'Mancuernas, palmas arriba. Mantené los codos quietos y bajá sin soltar el peso.',
+ hammercurl:'Palmas enfrentadas. Bajá las mancuernas con control, sin balancear el torso.',
+ dbcalf:'De pie con mancuernas. Elevá los talones y bajá con control, sin rebote.'
+});
 Object.assign(EX.curl,{name:'Curl de bíceps con mancuernas'});Object.assign(EX.lateral,{name:'Elevaciones laterales con mancuernas'});Object.assign(EX.ohp,{name:'Press militar de pie con barra'});Object.assign(EX.cablelateral,{name:'Elevación lateral unilateral en polea baja'});Object.assign(EX.cablecurl,{name:'Curl de bíceps en polea baja con barra'});Object.assign(EX.triceps,{name:'Tríceps en polea alta con cuerda (hacia abajo)'});Object.assign(EX.overheadtri,{name:'Tríceps en polea baja con cuerda (sobre la cabeza)'});Object.assign(EX.pullover,{name:'Pullover de pie en polea alta'});Object.assign(EX.dbfly,{name:'Aperturas con mancuernas en banco plano'});
 const TIERS=[['HIERRO','⬡',0],['BRONCE','◈',450],['PLATA','◇',850],['ORO','◆',1250],['PLATINO','✦',1650],['ESMERALDA','✧',2050],['DIAMANTE','⬢',2450],['MÁSTER','✶',2850],['GRAN MÁSTER','✹',3250],['CHALLENGER','♛',3650]];
-for(const id of ['pulldown','row','shoulderpress','legpress','hack','bulgarian','bbhip','dbrow','dbsupported','incline','bbrow'])EX[id].primary=true;
+for(const id of ['pulldown','row','shoulderpress','legpress','hack','bulgarian','bbhip','dbrow','dbsupported','incline','bbrow','rdl'])EX[id].primary=true;
 // El RP no alcanza por sí solo: las promociones importantes también exigen tiempo real, semanas cumplidas y datos suficientes.
 const RANK_GATES=[
  {sessions:0,weeks:0,coverage:0,improved:0},
@@ -4681,6 +4693,12 @@ function history23(id){
  return gymDecisionLogs(id).filter(z=>+new Date(z.log.date)>=anchor&&(!start||db.logs.indexOf(z.log)>=start))
  .map(({log,ex})=>({log,ex,sets:logSets23(log,ex)})).filter(z=>z.sets.length).sort((a,b)=>new Date(a.log.date)-new Date(b.log.date))
 }
+function comparableBlock28(h){
+ if(h.length<2)return h;
+ let i=h.length-1;
+ while(i>0&&!!h[i-1].ex.lead28===!!h[i].ex.lead28)i--;
+ return h.slice(i)
+}
 function compare23(a,b){
  const n=Math.min(a.length,b.length);if(!n)return null;
  let dr=0,dm=0;
@@ -4698,9 +4716,9 @@ function coachState(region){
   let n=0,bad=0;
   for(const e of l.exercises||[]){
    const b=logSets23(l,e);if(!b.length)continue;
-   const a=past.get(e.id)||[],c=compare23(a,b);
+   const previous=past.get(e.id),c=previous&&previous.lead28===!!e.lead28?compare23(previous.sets,b):null;
    if(c){n++;if(c.down)bad++}
-   past.set(e.id,b)
+   past.set(e.id,{lead28:!!e.lead28,sets:b})
   }
   streak=n&&bad*2>=n?streak+1:0;
  }
@@ -4715,7 +4733,7 @@ function signal27(id,sess){
   if(directGroup(e.id)!==group||seen.has(e.id))continue;
   seen.set(e.id,true);
   let prior=null;
-  for(const {log,sets} of history23(e.id).slice(-6)){
+  for(const {log,sets} of comparableBlock28(history23(e.id)).slice(-6)){
    const row=byLog.get(log)||{time:+new Date(log.date),valid:0,down:0};
    const c=prior&&compare23(prior,sets);
    if(c){row.valid++;if(c.down)row.down++}
@@ -4737,14 +4755,14 @@ function sessionSignal27(s){
  return [...ids.values()].map(id=>signal27(id,s)).sort((a,b)=>b.level-a.level)[0]
 }
 function plateau(id){
- const h=history23(id).slice(-4);
+ const h=comparableBlock28(history23(id)).slice(-4);
  if(h.length<4||new Date(h[3].log.date)-new Date(h[0].log.date)<14*86400000)return false;
  const a=h[0].sets;
  return h.every(({sets:b,ex})=>b.length===a.length&&b.length===ex.sets.length&&b.every((s,i)=>+s.rir<=3&&Math.abs(+s.rir-a[i].rir)<=1&&+s.weight===+a[i].weight)&&compare23(a,b)?.dr===0)&&Math.abs(compare23(a,h[3].sets).dm)<a.length
 }
 function canAdd23(id,vol){
  if(movementHold23(id)||!plateau(id)||recentSharpPain(id)||!EX[id]?.failureSafe||EX[id].primary)return false;
- const h=history23(id).slice(-4),a=h.at(-1).sets;
+ const h=comparableBlock28(history23(id)).slice(-4),a=h.at(-1).sets;
  if(a.length>=3||h.some(z=>z.sets.some(s=>+s.rir<1||+s.rir>2))||a.every(s=>+s.reps>=+h.at(-1).ex.max))return false;
  const group=directGroup(id),now=Date.now();let recent=0;
  for(const l of db.logs){const age=now-new Date(l.date);if(age<7*864e5||age>=21*864e5)continue;
@@ -4964,11 +4982,22 @@ function refreshAutomaticFailure(card){
  last.dataset.rirTarget=ok?'0–1 (opcional)':'1–2';last.dataset.technique=ok?'hit':'';
 }
 function protocolFor(id){return 'HIPERTROFIA'}
+function repeatable28(history,n,min){
+ if(history.length<2)return false;
+ const a=history.at(-2),b=history.at(-1);
+ return [a,b].every(z=>z.sets.length===n&&z.ex.sets.length===n&&z.sets.every(t=>+t.rir>=2&&+t.reps>=min&&+t.weight===+b.sets[0].weight))&&
+   a.sets.every((t,i)=>+t.reps===+b.sets[i].reps&&+b.sets[i].rir>=+t.rir);
+}
 function recommendation(item,idx=0,sess=currentSession()){
  const [id,sets,min,max]=item,x=EX[id],region=sess.focus25&&directGroup(id)==='hombros'?'upper':sessionRegion222(sess),state=sess.focus25?signal27(id,sess):coachState(region),dose=returnDoseForRegion(region);
- const history=history23(id),a=history.at(-1)?.sets||[],w=+a[0]?.weight||0,inc=increment23(id);
+ const history=comparableBlock28(history23(id)),a=history.at(-1)?.sets||[],w=+a[0]?.weight||0,inc=increment23(id);
  const q={id,sets,min,max,protocol:dose?'READAPTACIÓN':state.name,volumeSignal:state.level?'cut':'hold',cycleAdjusted:false,weight:w,mode:'MANTENER',targets:Array(sets).fill(min),why:'Mantené la carga.',lastWeight:w,lastReps:a.map(s=>+s.reps),lastRir:a.length?Math.min(...a.map(s=>+s.rir)):null,rirTarget:dose?.rir||(state.level?'3–4':x.primary?'2–3':'1–2')};
  if(movementHold23(id))return {...q,mode:'LIMITACIÓN',weight:0,rirTarget:'sin dolor',why:'Movimiento pausado.'};
+ const lead=idx===0&&sess.lead28?.id===id;
+ if(a.length&&lead!==!!history.at(-1).ex.lead28){
+  if(lead)return {...q,weight:w,mode:'MANTENER',targets:Array.from({length:sets},(_,i)=>Math.max(min,Math.min(max,+(a[i]||a.at(-1)).reps))),rangeIntro28:true,why:'Nuevo rango. Conservá el peso y dejá 2–3 reps en reserva.'};
+  return {...q,weight:0,mode:'CALIBRAR',lastWeight:0,lastReps:[],why:'Elegí una carga controlable para el rango habitual.'}
+ }
  if(id==='floor25')return {...q,weight:0,targets:q.targets.map((_,i)=>a[i]?Math.max(min,Math.min(max,+a[i].reps+(+a[i].rir>parseInt(q.rirTarget)?1:0))):min)};
  if(!a.length||!w||id==='assistedpull')return {...q,weight:0,targets:Array(sets).fill(dose||state.level?min:Math.floor((min+max)/2)),mode:needsGymCalibration(id)?'NUEVO GYM':'CALIBRAR',why:'Elegí una carga conservadora.'};
  const poor=s=>+s.reps<min&&+s.rir<=1;
@@ -4989,7 +5018,11 @@ function recommendation(item,idx=0,sess=currentSession()){
  const full=a.length>=sets&&a.length===history.at(-1).ex.sets.length&&a.every(s=>+s.reps>=max&&+s.rir>=floor);
  if(full){
   if(inc/w<=.10)return {...q,mode:'SUBIR',weight:+(w+inc).toFixed(2),targets:Array(sets).fill(min),why:'Completaste todas las series con margen.'};
-  q.why='Salto grande. Probá un incremento menor si está disponible.';
+  q.why='Salto grande. Si hay un paso menor, ajustalo en Opciones.';
+  if(lead){
+   q.why='Salto grande. Ajustá el paso en Opciones si tenés discos o placas más chicos. Si no, mantené la carga.';
+   return q
+  }
   q.max=max+2;const next=a.findIndex(s=>+s.reps<q.max&&+s.rir>floor);
   q.targets=q.targets.map((v,i)=>Math.min(q.max,+a[i].reps+(i===next?1:0)));
  }else if(a.length&&a.every(s=>+s.rir>=floor&&+s.reps>=min)){
@@ -4997,6 +5030,11 @@ function recommendation(item,idx=0,sess=currentSession()){
   if(i>=0){
    q.targets=q.targets.map((r,j)=>r<max&&(j===i||a[j]&&+a[j].rir>floor+1)?r+1:r);
    q.why='Sumá una repetición donde te quedó margen.'
+  }
+  else if(x.primary&&repeatable28(history,sets,min)&&q.targets.some(n=>n<max)&&!recentSharpPain(id)){
+   const j=q.targets.findIndex(n=>n<max);q.targets[j]++;
+   q.optional28=j+1;
+   q.why='Probá una más solo si te quedan 2 reps limpias.';
   }
   else if(plateau(id)&&a.length===sets){
    q.why='Progreso estable. Probá una repetición más solo si te queda margen.';
@@ -5708,12 +5746,29 @@ function resolve23(sess,d=null){
   const id=safeResolvedExercise(original,c);used.add(id);return id
  });
 }
+const LEAD28={chest24:'bench',personalLower:'squat',back24:'pulldown',personalLowerB:'bbhip'};
+function leadAvailable28(s,items,dose){
+ const [id,n]=items[0]||[];
+ if(!db.profile.lead28||db.profile.experience!=='advanced'||!s.focus25||dose||n<2||!id||LEAD28[s.id]!==id)return false;
+ if(movementHold23(id)||exerciseUnavailable(id)||recentSharpPain(id)||hold222(sessionRegion222(s))||signal27(id,s).level)return false;
+ const h=history23(id).slice(-2);
+ if(h.at(-1)?.ex.lead28===true)return true;
+ // Only start after two controlled exposures of this exact variant and gym.
+ return h.length===2&&h.every(z=>!z.ex.lead28&&z.sets.length>=2&&z.sets.length===z.ex.sets.length&&
+   z.sets.every(t=>+t.rir>=2&&+t.weight>0&&+t.weight===+z.sets[0].weight&&+t.reps>=items[0][2]))&&
+   +h[1].sets[0].weight>=+h[0].sets[0].weight&&!compare23(h[0].sets,h[1].sets)?.down
+}
+function actualItem28(s,it,i,id){
+ // Substitutions must retain the normal range, even on resuming a draft.
+ const range=s.lead28&&i===0&&id!==it[0]?s.lead28.normal:it.slice(2);
+ return [id,it[1],range[0],range[1]]
+}
 function timeAdjustedSession(s){
  const mins=+db.profile.sessionMinutes||75,base=s,items=base.items.map(it=>[...it]);
  const dose=recoveryDose222(s);
  const lower=sessionRegion222(s)==='lower',state=coachState(lower?'lower':'upper');
  if(s.focus25&&s.id==='personalLower'&&mins>=60&&!dose&&!state.level&&db.profile.experience==='advanced'&&!movementHold23('bulgarian')&&!exerciseUnavailable('bulgarian')&&!recentSharpPain('bulgarian')&&exercisePref('bulgarian')?.rating!=='avoid'){
-   const h=history23('squat').slice(-2);
+   const h=comparableBlock28(history23('squat')).slice(-2);
    const tolerated=h.length===2&&h.every(z=>z.sets.length>=2&&z.sets.every(set=>+set.reps>=6&&+set.rir>=2))&&
      h[1].sets.every((set,i)=>+set.weight>=+h[0].sets[Math.min(i,h[0].sets.length-1)].weight)&&!compare23(h[0].sets,h[1].sets)?.down&&
      !zoneLogs23('lower').slice(-2).some(l=>l.exercises?.some(e=>e.sets?.some(x=>x.feel==='pain'||x.sensation==='sharp')));
@@ -5751,6 +5806,11 @@ function timeAdjustedSession(s){
     if(extra){items.splice(items.indexOf(extra),1);continue}
     const cut=ranked.find(it=>it[1]>2)||ranked.find(it=>it[1]>1);
     if(!cut)break;cut[1]--;
+   }
+   if(leadAvailable28(s,items,dose)){
+    const normal=items[0].slice(2);
+    items[0]=[items[0][0],items[0][1],5,8];
+    return {...base,items,lead28:{id:items[0][0],normal}}
    }
    return {...base,items}
  }
@@ -6481,6 +6541,7 @@ function updateActiveSetInstruction(card,row){
  if(main&&['REVISAR','LIMITACIÓN'].includes(card.dataset.mode))main.textContent='Solo sin dolor. Cambia o salta el ejercicio si hay molestias.';
  if(sub&&idx===1&&card.dataset.review25==='1'&&!card.dataset.pairKey)sub.textContent=card.dataset.advice+' Dejá '+row.dataset.rirTarget+' reps.';
  if(sub&&idx===1&&card.dataset.advice?.startsWith('Salto grande'))sub.textContent+=' · '+card.dataset.advice;
+ if(sub&&!isDrop&&idx===+card.dataset.optional28&&w===+card.dataset.planned26)sub.textContent='La repetición extra es opcional. Frená con 2–3 en reserva.';
  if(hasLoad&&barbellExercise(id)&&w>0&&sub)sub.textContent+=' · '+plateHint(id,w);
  if(hasLoad&&!isDrop&&!failure&&id!=='pushup'&&!['REVISAR','LIMITACIÓN'].includes(card.dataset.mode)&&sub&&reps<+card.dataset.max)sub.textContent+=' Si te resulta fácil, seguí hasta '+card.dataset.max+' reps.';
 }
@@ -6551,7 +6612,7 @@ function renderTrain(restore=true){
  $('sessionCoach').textContent='';$('sessionCoach').classList.add('hidden');
 
  sess.items.forEach((it,idx)=>{
-  const originalId=it[0],useId=safeResolvedExercise(originalId,resolved[idx]),q=safeRecommendation([useId,it[1],it[2],it[3]],idx,sess),x=EX[q.id]||EX[originalId],wm=weightMeta(q.id),techPair=methodPlan.pairs?.[q.id],savedEx=d?.exercises?.find(e=>e.originalId===originalId&&e.id===q.id),hasDrop=savedEx?!!savedEx.sets?.some(s=>s.technique==='drop'):!!methodPlan.drops?.has?.(q.id),card=document.createElement('article');if(q.id===methodPlan.hit)q.protocol='HIT SELECTIVO';
+  const originalId=it[0],useId=safeResolvedExercise(originalId,resolved[idx]),q=safeRecommendation(actualItem28(sess,it,idx,useId),idx,sess),x=EX[q.id]||EX[originalId],wm=weightMeta(q.id),techPair=methodPlan.pairs?.[q.id],savedEx=d?.exercises?.find(e=>e.originalId===originalId&&e.id===q.id),hasDrop=savedEx?!!savedEx.sets?.some(s=>s.technique==='drop'):!!methodPlan.drops?.has?.(q.id),card=document.createElement('article');if(q.id===methodPlan.hit)q.protocol='HIT SELECTIVO';
   if((techPair||hasDrop)&&q.mode==='SUBIR'){
     q.mode='MANTENER';q.weight=q.lastWeight;q.why='Conservá la carga mientras probás la técnica.';
   }
@@ -6561,13 +6622,15 @@ function renderTrain(restore=true){
   card.className='exercise gymSimpleExercise'+(['DESCARGA','RECUPERACIÓN','FATIGA LOCAL'].includes(q.mode)?' recovery':'')+(techPair?' techniquePair':'')+(hasDrop?' techniqueDrop':'');
   card.dataset.id=q.id;card.dataset.review25=q.review25?'1':'0';card.dataset.planned26=String(q.weight||0);card.dataset.last24=String(q.lastWeight||0);card.dataset.lastReps25=(q.lastReps||[]).join(' / ');
   const same26=q.weight>0&&q.weight===q.lastWeight&&q.lastReps?.length===q.sets;
-  if(sess.focus25&&x.primary&&q.protocol==='HIPERTROFIA'&&!techPair&&!hasDrop){
-   if(q.mode==='SUBIR')card.dataset.objective26='Subí a '+formatWeight(q.id,q.weight)+' y empezá con '+q.min+' reps.';
+  if(q.optional28)card.dataset.optional28=String(q.optional28);
+  if(sess.focus25&&q.protocol==='HIPERTROFIA'&&!techPair&&!hasDrop){
+   if(q.rangeIntro28)card.dataset.objective26=q.why;
+   else if(q.mode==='SUBIR')card.dataset.objective26='Subí a '+formatWeight(q.id,q.weight)+' y empezá con '+q.min+' reps.';
    else if(q.mode==='MANTENER'&&same26&&q.targets.some((n,j)=>n>q.lastReps[j])&&q.targets.every((n,j)=>n>=q.lastReps[j])){
-    card.dataset.objective26='Objetivo · '+q.targets.join(' / ')+' reps con el mismo peso.';
+    card.dataset.objective26=(q.optional28?'Si mantenés el margen · ':'Objetivo · ')+q.targets.join(' / ')+' reps con el mismo peso.';
    }
   }
-  card.dataset.originalId=originalId;card.dataset.mode=q.mode||'';card.dataset.advice=q.why||'';card.dataset.rest=x.primary?Math.min(180,x.rest||150):Math.min(120,x.rest||90);card.dataset.min=q.min;card.dataset.max=q.max;card.dataset.inc=increment23(q.id);card.dataset.protocol=q.protocol;card.dataset.regularSets=q.sets;
+  card.dataset.lead28=idx===0&&sess.lead28?.id===q.id?'1':'0';card.dataset.originalId=originalId;card.dataset.mode=q.mode||'';card.dataset.advice=q.why||'';card.dataset.rest=x.primary?Math.min(180,x.rest||150):Math.min(120,x.rest||90);card.dataset.min=q.min;card.dataset.max=q.max;card.dataset.inc=increment23(q.id);card.dataset.protocol=q.protocol;card.dataset.regularSets=q.sets;
   if(techPair){card.dataset.pairKey=techPair.key;card.dataset.pairRole=techPair.role;card.dataset.pairId=techPair.pairId;card.dataset.pairRounds=techPair.rounds;card.dataset.pairRest=techPair.rest}
 
   const methodLine=q.protocol==='HIT SELECTIVO'?'Última serie intensa opcional':q.protocol==='FALLO SELECTIVO'?'Fallo selectivo · según rendimiento':sess.intensity==='benchPushup'&&q.id==='bench'?'Última serie + flexiones':q.id==='pushup'?'Sin descanso tras la banca':techPair?`${techPair.kind} · ${techPair.role==='A'?`después va ${EX[techPair.pairId].name}`:`descansá ${fmtRest(techPair.rest)} al terminar`}`:hasDrop?'Drop opcional si te queda margen':'';
@@ -6585,7 +6648,7 @@ function renderTrain(restore=true){
    row.dataset.rirTarget=q.rirTarget;
    if(techPair&&j<techPair.rounds)row.dataset.technique=techPair.kind==='BI-SERIE'?'biset':'superset';
    row.innerHTML=`<div class="doNowBox"><div class="nowSetKicker">SERIE ${j+1} DE ${q.sets} · AHORA</div><div class="nowSetMain"></div><div class="nowSetSub"></div><div class="unknownWeightNote ${q.weight?'hidden':''}">${q.mode==='NUEVO GYM'?'NUEVO GYM · Esta máquina puede sentirse distinta. Elegí una carga controlable y registrá la real.':'El peso lo elegís físicamente en el gimnasio. Después lo escribís abajo.'}</div></div>
-   <div class="setFields simpleSetFields"><div class="setField"><label>PESO <small>${shortUnitHint(q.id)}</small></label><input class="w" type="number" inputmode="decimal" step="0.5" value="${q.weight||((q.mode==='MODERAR'||q.mode==='RECALIBRAR')&&barbellExercise(q.id)&&q.lastWeight>0?'0':'')}" placeholder="kg"></div><div class="setField"><label>REPS</label><input class="reps" type="number" inputmode="numeric" placeholder="${q.targets[j]}"></div></div>
+   <div class="setFields simpleSetFields"><div class="setField"><label>PESO <small>${shortUnitHint(q.id)}</small></label><input class="w" type="number" inputmode="decimal" step="0.5" value="${q.weight||((q.mode==='MODERAR'||q.mode==='RECALIBRAR')&&barbellExercise(q.id)&&q.lastWeight>0?'0':'')}" placeholder="kg"></div><div class="setField"><label>REPS <small>con buena técnica</small></label><input class="reps" type="number" inputmode="numeric" placeholder="${q.targets[j]}"></div></div>
    <input class="rir" type="hidden" value="${q.protocol==='HIT SELECTIVO'&&j===q.sets-1?'1':(ph.kind==='bridge'?'3':'2')}"><input class="feel" type="hidden" value=""><input class="sensation" type="hidden" value="">
    <button class="donebtn" type="button">SERIE LISTA</button><div class="oneSetRule"></div>`;
    if(q.id==='pushup'||q.id==='floor25'){const w=row.querySelector('.w');w.value='0';w.readOnly=true;w.closest('.setField').style.display='none';row.querySelector('.unknownWeightNote').classList.add('hidden');}
@@ -6621,6 +6684,17 @@ function openSetFeedback(card,row){if($('feedbackEffortQuestion')){$('feedbackEf
 function closeSetFeedback(){$('setFeedback').classList.remove('show');pendingFeedback=null;pendingSensation='';pendingFeel=''}
 function selectSetEffort(feel){if(!pendingFeedback)return;pendingFeel=feel;document.querySelectorAll('#setFeedback .feelBtn').forEach(b=>b.classList.toggle('selected',b.dataset.feel===feel));$('saveSetFeedback').disabled=false}
 function toggleBurnSensation(){pendingSensation=pendingSensation==='burn'?'':'burn';$('burnSensation')?.classList.toggle('selected',pendingSensation==='burn')}
+// Small optional extension only before another ordinary set at the same weight.
+function restAfter28(card,row,base){
+ if(!base||row.dataset.technique||card.dataset.pairKey||card.dataset.protocol!=='HIPERTROFIA')return base;
+ const rows=regularRows(card),i=rows.indexOf(row),prev=rows[i-1],next=rows[i+1];
+ if(!prev||!next||prev.dataset.technique||next.dataset.technique||next.querySelector('.donebtn.on')||!prev.querySelector('.donebtn.on'))return base;
+ const value=(r,k)=>+r.querySelector('.'+k).value;
+ if([prev,row].some(r=>['pain','skipped'].includes(r.querySelector('.feel').value)))return base;
+ if(!value(row,'w')||value(prev,'w')!==value(row,'w')||value(next,'w')!==value(row,'w'))return base;
+ if(value(prev,'reps')-value(row,'reps')<2||value(row,'rir')>value(prev,'rir'))return base;
+ return Math.min(EX[card.dataset.id]?.primary?180:150,base+30)
+}
 function roundedLive(v,inc){return Math.max(0,Math.round(v/inc)*inc)}
 function liveAdjustment(card,row,feel){const rows=[...card.querySelectorAll('.setrow')],i=rows.indexOf(row),next=rows[i+1];const x=EX[card.dataset.id],inc=+card.dataset.inc||x.inc||2.5,min=+card.dataset.min||6,max=+card.dataset.max||12,w=+row.querySelector('.w').value||0,reps=+row.querySelector('.reps').value||0,bridge=phaseInfo().kind==='bridge',safe=!!x.failureSafe;let nw=w,nr=Math.max(min,Math.min(max,reps||min)),msg='Mantenemos la carga.';
  if(card.dataset.id==='floor25')return {next,nw:0,nr,msg:'Seguí con tu peso corporal.'};
@@ -6631,7 +6705,10 @@ function liveAdjustment(card,row,feel){const rows=[...card.querySelectorAll('.se
    msg='Bajá la carga para conservar el margen indicado.';
   }else if(!['DESCARGA','RECUPERACIÓN','FATIGA LOCAL'].includes(card.dataset.protocol)&&+row.querySelector('.rir').value>Number((row.dataset.rirTarget||'2–3').split('–').at(-1))&&reps>0){
    nr=Math.min(max,Math.max(min,reps+1));msg=reps>=max?'Repetí el techo del rango con buena técnica.':'Probá una repetición más si conservás el margen.';
-  }else nr=Math.max(min,Math.min(max,+next.dataset.target||reps));
+  }else {
+   nr=Math.max(min,Math.min(max,+next.dataset.target||reps));
+   if(+row.querySelector('.rir').value<=margin&&reps>=min)nr=Math.min(reps,nr);
+  }
   next.querySelector('.w').value=recordedLoad(card.dataset.id,nw)?String(nw):'';
   next.dataset.target=nr;next.querySelector('.reps').placeholder=nr;
  }
@@ -6698,8 +6775,8 @@ function applySetFeedback(feel){
  if(!hitPR&&!isDrop&&feel==='easy'&&adj.next&&adj.nw>w&&!flow.handled&&!dropNext)setTimeout(()=>showAchievement('PROGRESIÓN','Subida ganada',`${formatWeight(card.dataset.id,adj.nw)} para la próxima serie.`),80);
  if(navigator.vibrate)navigator.vibrate(70);
 
- const normalRest=+card.dataset.rest||0,restToUse=dropNext?0:(flow.handled?flow.rest:normalRest);
- if(!restToUse)skipRestTimer();else if(db.profile.timerEnabled)startRest(restToUse,EX[card.dataset.id].name);
+ const normalRest=+card.dataset.rest||0,restToUse=dropNext?0:(flow.handled?flow.rest:restAfter28(card,row,normalRest));
+ if(!restToUse)skipRestTimer();else if(db.profile.timerEnabled)startRest(restToUse,EX[card.dataset.id].name+(restToUse>normalRest&&!flow.handled?' · +30 s por caída de reps':''));
 
  setTimeout(()=>{
    closeSetFeedback();
@@ -7152,7 +7229,7 @@ function finishWorkoutNow(){
  const sess=currentSession(),cards=[...$('exerciseList').querySelectorAll('.exercise')],exs=[];let incomplete=0;
  cards.forEach(c=>{
   const rows=[...c.querySelectorAll('.setrow')],sets=rows.map(r=>({...((curl24(c.dataset.id)&&r.dataset.hand24===r.querySelector('.w').value)?{hand24:true}:{}),weight:+r.querySelector('.w').value||0,reps:+r.querySelector('.reps').value||0,rir:+r.querySelector('.rir').value||0,feel:r.querySelector('.feel')?.value||'',sensation:r.querySelector('.sensation')?.value||'',technique:r.dataset.technique||'',doneAt:+r.dataset.doneAt||0,done:r.querySelector('.donebtn').classList.contains('on')}));
-  incomplete+=sets.filter(s=>!s.done).length;const done=sets.filter(s=>s.done&&s.reps>0&&(recordedLoad(c.dataset.id,s.weight)||c.dataset.id==='pushup')&&s.feel!=='skipped');if(done.length)exs.push({id:c.dataset.id,name:EX[c.dataset.id].name,min:+c.dataset.min||0,max:+c.dataset.max||0,unit:EX[c.dataset.id].unit||'',...(curl24(c.dataset.id)?{perHand24:done.every(s=>s.hand24||s.feel==='pain'||s.sensation==='sharp')}:{}),sets:done})
+  incomplete+=sets.filter(s=>!s.done).length;const done=sets.filter(s=>s.done&&s.reps>0&&(recordedLoad(c.dataset.id,s.weight)||c.dataset.id==='pushup')&&s.feel!=='skipped');if(done.length)exs.push({id:c.dataset.id,...(c.dataset.lead28==='1'?{lead28:true}:{}),name:EX[c.dataset.id].name,min:+c.dataset.min||0,max:+c.dataset.max||0,unit:EX[c.dataset.id].unit||'',...(curl24(c.dataset.id)?{perHand24:done.every(s=>s.hand24||s.feel==='pain'||s.sensation==='sharp')}:{}),sets:done})
  });
  if(!exs.length){toast('Marcá al menos una serie completada.');return}
  if(incomplete&&!confirm(`Quedan ${incomplete} series sin marcar. ¿Guardar igual?`))return;
@@ -7813,10 +7890,10 @@ body.simple109Quiet *,body.simple109Quiet *::before,body.simple109Quiet *::after
 </style><script>
 (()=>{
 const E=id=>document.getElementById(id),N=(tag,txt,cls)=>{const e=document.createElement(tag);if(txt!==undefined)e.textContent=txt;if(cls)e.className=cls;return e};
-const home=N('div');home.id='gymHome113';home.innerHTML=`<div class="g113top"><small>IRON COACH</small><button class="g113gear" id="g113settingsBtn">Ajustes</button></div><div class="g113muted" id="cycle26">PRÓXIMO ENTRENAMIENTO</div><h1 id="g113name"></h1><div id="g113note" class="g113muted"></div><div class="g113card"><b id="routineFlag25">Rutina</b><ul class="g113list" id="g113routine"></ul></div><button id="g113start" class="g113button">ENTRENAR</button><div id="g222recovery"></div><button id="g113discard" class="g113button g113secondary g113hidden">Descartar sesión</button><div class="g113footer">10.27 · GYM</div>`;E('home').append(home);
+const home=N('div');home.id='gymHome113';home.innerHTML=`<div class="g113top"><small>IRON COACH</small><button class="g113gear" id="g113settingsBtn">Ajustes</button></div><div class="g113muted" id="cycle26">PRÓXIMO ENTRENAMIENTO</div><h1 id="g113name"></h1><div id="g113note" class="g113muted"></div><div class="g113card"><b id="routineFlag25">Rutina</b><ul class="g113list" id="g113routine"></ul></div><button id="g113start" class="g113button">ENTRENAR</button><div id="g222recovery"></div><button id="g113discard" class="g113button g113secondary g113hidden">Descartar sesión</button><div class="g113footer">10.28 · GYM</div>`;E('home').append(home);
 const p=N('div');p.id='gymProgress113';p.innerHTML=`<div class="g113top"><small>IRON COACH</small></div><h1>Progreso</h1><div class="g113card"><div id="g113verdict" class="g113status">Sin datos suficientes</div><div id="g113verdictNote" class="g113muted"></div><div class="g113twocol" style="margin-top:12px"><div><strong id="g113sessions">0</strong><small>Sesiones totales</small></div><div><strong id="g113sets">0</strong><small>Series · 7 días</small></div></div></div><details class="g113card"><summary>Series por músculo · 7 días</summary><p class="g113muted">Series estimadas · días de trabajo directo. El trabajo secundario suma media serie. Calentamientos y bajadas de peso de un drop no suman.</p><ul class="g113list" id="g23counts"></ul></details><div class="g113card"><b>Ejercicios principales</b><div class="g113muted" style="margin-top:5px">Tocá un ejercicio para ver su evolución.</div><div id="g113trends"></div><details id="g114other" style="margin-top:12px"><summary>Otros ejercicios</summary><div id="g114otherRows"></div></details></div><div class="g113card"><b>Historial de cargas</b><select class="g113select" id="g113exercise" aria-label="Ejercicio"></select><div id="g114chart"></div><div id="g113history"></div></div><details class="g113card"><summary>Peso corporal (opcional)</summary><div class="g113muted" id="g113bw"></div><div class="row" style="margin-top:10px"><input id="g113bwInput" type="number" inputmode="decimal" step="0.1" placeholder="kg"><button class="g113gear" id="g113bwSave">Guardar</button></div></details>`;E('progress').append(p);
 const actions=N('div');actions.id='gym113actions';actions.innerHTML='<button class="g113button g113secondary" id="g113partial">Finalizar / guardar</button><button class="g113button g113secondary" id="g113cancel">Cancelar</button>';E('gymProgress').after(actions);E('g113partial').onclick=finishWorkoutNow;E('g113cancel').onclick=abortWorkout;
-const settings=N('div');settings.id='gym113settings';settings.innerHTML=`<div class="g113card"><div class="g113top"><h2>Ajustes</h2><button id="g113close" class="g113gear">Cerrar</button></div><label>División<select id="division24"><option value="focus">Por grupos · foco muscular</option><option value="classic">Torso y piernas</option><option value="groups">Por grupos · anterior</option></select></label><label>Días de gimnasio por semana<select id="g222days"><option value="4">4 días</option><option value="5">5 días</option></select></label><div class="g113muted" id="g222daysInfo"></div><details class="g113detail" id="spreadPanel27"><summary>Frecuencia de pecho y espalda</summary><label><input type="checkbox" id="spread27"> Repartir en dos días</label><p class="g113muted">Desde 45 min. Intercambia dos series de aperturas y dos de pullover entre los días de pecho y espalda. Conserva los dos ejercicios principales.</p></details><details class="g113detail"><summary>Técnicas opcionales</summary><select id="g23method" aria-label="Técnica preferida"><option value="auto">Automáticas · ocasionales</option><option value="standard">Series normales</option><option value="pair">Superserie antagonista</option><option value="biset">Biserie del mismo músculo</option><option value="drop">Drop set</option><option value="hit">Última serie intensa</option></select><p class="g113muted">Solo con buena tolerancia y accesorios compatibles.</p></details><label>Tiempo disponible<select id="g113minutes"><option value="30">30 min</option><option value="45">45 min</option><option value="60">60 min</option><option value="75">75 min</option><option value="90">90 min</option></select></label><label><input type="checkbox" id="g113timer"> Temporizador de descanso</label><label><input type="checkbox" id="g113sound"> Sonido</label><label><input type="checkbox" id="g113awake"> Mantener pantalla encendida al entrenar</label><details class="g113detail" id="g118equipment"><summary>Equipamiento del gimnasio</summary><div id="g118missing" style="margin:12px 0"></div><button type="button" class="g113button g113secondary" id="g118newGym">Cambié de gimnasio</button><p class="g113muted">Al cambiar de gimnasio se vuelven a habilitar los ejercicios y se recalibran máquinas y poleas. Tu historial no se borra.</p></details><button class="g113button g113secondary" id="finishReturn25" hidden>Ya terminé la readaptación</button><button class="g113button" id="g113save">Guardar</button><button class="g113button g113secondary" id="g113backup">Exportar copia</button><button class="g113button g113secondary" id="g113import">Importar copia</button><input type="file" id="g113file" accept=".json,application/json" hidden><button class="g113button g113secondary" id="g113update">Buscar actualización</button></div>`;document.body.append(settings);
+const settings=N('div');settings.id='gym113settings';settings.innerHTML=`<div class="g113card"><div class="g113top"><h2>Ajustes</h2><button id="g113close" class="g113gear">Cerrar</button></div><label>División<select id="division24"><option value="focus">Por grupos · foco muscular</option><option value="classic">Torso y piernas</option><option value="groups">Por grupos · anterior</option></select></label><label>Días de gimnasio por semana<select id="g222days"><option value="4">4 días</option><option value="5">5 días</option></select></label><div class="g113muted" id="g222daysInfo"></div><details class="g113detail" id="spreadPanel27"><summary>Frecuencia de pecho y espalda</summary><label><input type="checkbox" id="spread27"> Repartir en dos días</label><p class="g113muted">Desde 45 min. Intercambia dos series de aperturas y dos de pullover entre los días de pecho y espalda. Conserva los dos ejercicios principales.</p></details><details class="g113detail"><summary>Técnicas opcionales</summary><div id="leadPanel28"><label><input type="checkbox" id="lead28"> Primer básico de 5–8 reps</label><p class="g113muted">Para fuerza. Se activa tras dos sesiones con ese ejercicio y margen suficiente. Los demás conservan su rango.</p></div><select id="g23method" aria-label="Técnica preferida"><option value="auto">Automáticas · ocasionales</option><option value="standard">Series normales</option><option value="pair">Superserie antagonista</option><option value="biset">Biserie del mismo músculo</option><option value="drop">Drop set</option><option value="hit">Última serie intensa</option></select><p class="g113muted">Solo con buena tolerancia y accesorios compatibles.</p></details><label>Tiempo disponible<select id="g113minutes"><option value="30">30 min</option><option value="45">45 min</option><option value="60">60 min</option><option value="75">75 min</option><option value="90">90 min</option></select></label><label><input type="checkbox" id="g113timer"> Temporizador de descanso</label><label><input type="checkbox" id="g113sound"> Sonido</label><label><input type="checkbox" id="g113awake"> Mantener pantalla encendida al entrenar</label><details class="g113detail" id="g118equipment"><summary>Equipamiento del gimnasio</summary><div id="g118missing" style="margin:12px 0"></div><button type="button" class="g113button g113secondary" id="g118newGym">Cambié de gimnasio</button><p class="g113muted">Al cambiar de gimnasio se vuelven a habilitar los ejercicios y se recalibran máquinas y poleas. Tu historial no se borra.</p></details><button class="g113button g113secondary" id="finishReturn25" hidden>Ya terminé la readaptación</button><button class="g113button" id="g113save">Guardar</button><button class="g113button g113secondary" id="g113backup">Exportar copia</button><button class="g113button g113secondary" id="g113import">Importar copia</button><input type="file" id="g113file" accept=".json,application/json" hidden><button class="g113button g113secondary" id="g113update">Buscar actualización</button></div>`;document.body.append(settings);
 function paintEquipment118(){const root=E('g118missing');root.replaceChildren();const ids=Object.keys(db.profile.unavailableExercises||{}).filter(id=>EX[id]);if(!ids.length)root.append(N('p','No hay ejercicios desactivados.','g113muted'));for(const id of ids){const b=N('button','Reactivar · '+EX[id].name,'g113button g113secondary');b.type='button';b.style.marginBottom='8px';b.disabled=!!draft();b.onclick=()=>{if(draft()){toast('Finalizá la sesión primero.');return}restoreExerciseAvailability(id);renderAll();paintEquipment118();};root.append(b);}E('g118newGym').disabled=!!draft();}
 E('g118newGym').onclick=()=>{if(draft()){toast('Finalizá la sesión primero.');return}if(!confirm('¿Cambiaste de gimnasio? Se habilitarán los equipos y se recalibrarán las cargas de máquinas y poleas. Tu historial se conserva.'))return;activateNewGym();paintEquipment118();};
 function showFinish25(){
@@ -7829,31 +7906,32 @@ E('finishReturn25').onclick=()=>{
  if(!save()){db.return25=old;return}
  manualRoutine=null;showFinish25();renderHome();E('g222days').onchange();toast('Entrenamiento normal activo')
 };
-E('g113settingsBtn').onclick=()=>{showFinish25();paintEquipment118();E('g23method').value=mode25();E('g23method').disabled=!!draft();E('g113minutes').disabled=!!draft();E('g113import').disabled=!!draft();E('g222days').value=String(targetGymDays());const div=E('division24');div.value=division25();div.disabled=!!draft();E('spread27').checked=!!db.profile.spread27;E('spread27').disabled=!!draft();
+E('g113settingsBtn').onclick=()=>{showFinish25();paintEquipment118();E('g23method').value=mode25();E('g23method').disabled=!!draft();E('g113minutes').disabled=!!draft();E('g113import').disabled=!!draft();E('g222days').value=String(targetGymDays());const div=E('division24');div.value=division25();div.disabled=!!draft();E('spread27').checked=!!db.profile.spread27;E('spread27').disabled=!!draft();E('lead28').checked=!!db.profile.lead28;E('lead28').disabled=!!draft();
  const explain=()=>{
-  const classic=div.value==='classic';E('spreadPanel27').hidden=div.value!=='focus';
+  const classic=div.value==='classic';E('spreadPanel27').hidden=div.value!=='focus';E('leadPanel28').hidden=div.value!=='focus'||db.profile.experience!=='advanced';
   const sequence=classic?'Torso A → Piernas A → Torso B → Piernas B':'Pecho + bíceps → Piernas A → Espalda + tríceps → Piernas B';
   E('g222daysInfo').textContent=sequence+'. '+(+E('g222days').value===5?'La quinta visita sigue el ciclo. ':'')+'El lunes no se reinicia.'
  };
  div.onchange=()=>{E('g23method').value=div.value==='focus'?(db.profile.method25||'auto'):(db.profile.method23||'standard');explain()};E('g222days').onchange=explain;explain();E('g222days').disabled=!!draft();E('g113minutes').value=String(db.profile.sessionMinutes||75);E('g113timer').checked=!!db.profile.timerEnabled;E('g113sound').checked=!!db.profile.soundEnabled;E('g113awake').checked=!!db.profile.keepAwake;settings.classList.add('open')};E('g113close').onclick=()=>settings.classList.remove('open');E('g113save').onclick=()=>{const old=clone(db.profile);if(!draft()){if(E('g113minutes').value)db.profile.sessionMinutes=+E('g113minutes').value;const choice=+E('g222days').value===5?5:4;
  const division=E('division24').value||division25();
  if(division!==division25()){manualRoutine=null;sessionOverrides={}}
- db.profile.division25=division;db.profile.spread27=!!E('spread27').checked;
+ db.profile.division25=division;db.profile.spread27=!!E('spread27').checked;if(!E('leadPanel28').hidden)db.profile.lead28=!!E('lead28').checked;
  if(choice!==targetGymDays()){db.profile.gymDays222=choice;db.profile.days=choice}db.profile[division==='focus'?'method25':'method23']=E('g23method').value||'standard';}db.profile.timerEnabled=E('g113timer').checked;db.profile.soundEnabled=E('g113sound').checked;db.profile.keepAwake=E('g113awake').checked;if(!save()){db.profile=old;return}if(!db.profile.keepAwake)releaseGymWakeLock();settings.classList.remove('open');renderAll();toast('Ajustes guardados')};E('g113backup').onclick=exportBackup;E('g113import').onclick=()=>E('g113file').click();E('g113file').onchange=e=>{if(confirm('¿Importar esta copia? Reemplazará los datos actuales.'))importBackup(e);else e.target.value=''};E('g113update').onclick=()=>E('checkUpdateNow').click();
 E('g113start').onclick=startWorkoutFromHome;E('g113discard').onclick=()=>{if(confirm('¿Descartar la sesión sin guardar?')){clearDraft();skipRestTimer();sessionStarted=0;sessionOverrides={};manualRoutine=null;renderAll()}};
 E('g113bwSave').onclick=()=>{E('newBW').value=E('g113bwInput').value;addBodyweight();E('g113bwInput').value=''};
 // Use comparable sets from the current gym. RIR-adjusted performance is an estimate, not a measurement of muscle size.
 const MAIN114=['bench','incline','ohp','pulldown','dbsupported','dbrow','squat','rdl','bulgarian','bbhip'];
 function trendRows(){return Object.keys(EX).map(id=>{
- const hist=history23(id),exposures=hist.map(z=>{
+ const hist=comparableBlock28(history23(id)),exposures=hist.map(z=>{
   const sets=z.sets.filter(s=>+s.weight>0&&+s.rir<=3&&+s.reps<=20);if(!sets.length)return null;
   const score=s=>+s.weight*(1+(+s.reps)/30),best=sets.reduce((a,b)=>score(a)>=score(b)?a:b);
   return {date:z.log.date,best,value:score(best),sets}
  }).filter(Boolean);
- const latest=hist.at(-1)?.sets[0]||(!curl24(id)?workSets(gymDecisionLogs(id).at(-1))[0]:undefined);let label='Sin datos suficientes',cls='g113neutral',delta=null;
+ const latest=hist.at(-1)?.sets[0]||(!curl24(id)?workSets(gymDecisionLogs(id).at(-1))[0]:undefined);let label='Sin datos suficientes',cls='g113neutral',delta=null,repChange=false;
  if(hist.length>1){
   const a=hist.at(-2).sets,b=hist.at(-1).sets,c=compare23(a,b);
-  if(c&&a.length===b.length&&Math.abs(c.dm)<=a.length){
+  if(c&&a.length===b.length&&c.dr>0&&c.dm< -a.length)label='Más reps · más esfuerzo';
+  else if(c&&a.length===b.length&&Math.abs(c.dm)<=a.length){
    label=(c.dr>0?'+':'')+c.dr+' reps · misma carga'
   }
  }
@@ -7861,23 +7939,33 @@ function trendRows(){return Object.keys(EX).map(id=>{
   const t=exposures.slice(-4),old=t[0].value+t[1].value,now=t[2].value+t[3].value;
   delta=100*(now/old-1);cls='g113flat';label='Estable';
   const c=compare23(t[0].sets,t[3].sets),prev=compare23(t[1].sets,t[2].sets);
+  const even=t.every(x=>x.sets.length===t[0].sets.length&&compare23(t[0].sets,x.sets));
+  const totals=t.map(x=>x.sets.reduce((n,s)=>n+(+s.reps),0));
   if(plateau(id)){
     const last=hist.at(-1),top=+last.ex.max;
     label=top&&last.sets.every(s=>+s.reps>=top&&+s.rir>=(EX[id].primary?2:1))?'Rango completo':'Posible estancamiento';
+  }
+  else if(even){
+   const shift=totals[2]+totals[3]-totals[0]-totals[1];
+   if(c.dr>0&&c.dm< -t[0].sets.length)label='Más reps · más esfuerzo';
+   else if(c.dr>0&&shift>0&&c.dm>=0&&totals[2]>=totals[0]){cls='g113good';label='Progresando'}
+   else if(c.dr<0&&shift<0&&c.dm<=0&&totals[2]<totals[0]&&totals[3]<totals[1]){cls='g113bad';label='En descenso'}
+   else if(c.dr!==0)label='A confirmar';
+   delta=100*shift/(totals[0]+totals[1]);repChange=true;
   }
   else if((delta>2&&t[3].value>t[0].value&&+t[3].best.rir>=+t[0].best.rir-1)||(c?.dr>0&&c.dm>=0&&prev?.dr>=0&&t[0].sets.length===t[3].sets.length)){cls='g113good';label='Progresando'}
   else if(delta< -2&&t[2].value<t[0].value&&t[3].value<t[1].value){cls='g113bad';label='En descenso'}
   else if(delta< -2)label='A confirmar';
  }
- return {id,exposures,label,cls,delta,latest}
+ return {id,exposures,label,cls,delta,latest,repChange}
  }).filter(x=>x.latest||x.exposures.length||MAIN114.includes(x.id))}
-function chart114(id){const box=E('g114chart');box.replaceChildren();if(!id)return;const row=trendRows().find(x=>x.id===id);if(!row)return;const a=row.exposures.slice(-12);if(!a.length){box.append(N('p','Sin series comparables todavía.','g113muted'));return}const first=a[0],last=a.at(-1);const label=x=>formatWeight(id,+x.best.weight)+' × '+x.best.reps+' · RIR '+x.best.rir;const info=N('div',undefined,'g113twocol');for(const [title,x] of [['Primera del gráfico',first],['Última comparable',last]]){const c=N('div');c.append(N('small',title),N('b',label(x)),N('small',fmtDate(x.date)));info.append(c)}box.append(info);if(row.delta!==null)box.append(N('p',row.label+' · '+(row.delta>=0?'+':'')+row.delta.toFixed(1)+'% reciente',row.cls));if(a.length<2)return;const ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg');svg.setAttribute('viewBox','0 0 320 116');svg.setAttribute('role','img');svg.setAttribute('aria-label','Evolución estimada del rendimiento');svg.style.width='100%';const min=Math.min(...a.map(x=>x.value)),max=Math.max(...a.map(x=>x.value)),pad=Math.max((max-min)*.15,max*.025),low=min-pad,high=max+pad;const pts=a.map((x,i)=>[12+i*296/(a.length-1),94-(x.value-low)/(high-low)*82]);const line=document.createElementNS(ns,'polyline');line.setAttribute('points',pts.map(x=>x.join(',')).join(' '));line.setAttribute('fill','none');line.setAttribute('stroke','#aa9aff');line.setAttribute('stroke-width','2.5');svg.append(line);pts.forEach(([x,y])=>{const c=document.createElementNS(ns,'circle');c.setAttribute('cx',x);c.setAttribute('cy',y);c.setAttribute('r','3');c.setAttribute('fill','#aa9aff');svg.append(c)});box.append(svg,N('p','Estimación de rendimiento según peso, reps y RIR.','g113muted'))}
-function showHistory(){const root=E('g113history'),id=E('g113exercise').value;root.replaceChildren();chart114(id);if(!id){root.append(N('p','Sin entrenamientos registrados.','g113muted'));return}const hist=logsFor(id).slice().reverse();for(const {log,ex} of hist.slice(0,12)){const d=N('details',undefined,'g113detail');d.append(N('summary',fmtDate(log.date)+(unverified24(ex)?' · Peso por mano sin confirmar':!comparableLoad(ex)?' · Registro anterior (unidad antigua)':'')+' · '+(ex.sets||[]).filter(s=>s.done&&s.feel!=='skipped').length+' series'));const table=N('table',undefined,'g113table'),h=N('tr');for(const x of ['Peso','Reps','RIR'])h.append(N('th',x));table.append(h);for(const s of ex.sets||[]){if(!s.done||s.feel==='skipped')continue;const tr=N('tr');for(const x of [id==='pushup'?'Corporal':unverified24(ex)||!comparableLoad(ex)?String(s.weight)+' kg (registro anterior)':formatWeight(id,+s.weight),String(s.reps),s.feel==='pain'?'Dolor':s.rir==null?'—':+s.rir===5?'5+':String(s.rir)])tr.append(N('td',x));table.append(tr)}d.append(table);root.append(d)}if(root.firstChild)root.firstChild.open=true;}
+function chart114(id){const box=E('g114chart');box.replaceChildren();if(!id)return;const row=trendRows().find(x=>x.id===id);if(!row)return;const a=row.exposures.slice(-12);if(!a.length){box.append(N('p','Sin series comparables todavía.','g113muted'));return}const first=a[0],last=a.at(-1);const label=x=>formatWeight(id,+x.best.weight)+' × '+x.best.reps+' · RIR '+x.best.rir;const info=N('div',undefined,'g113twocol');for(const [title,x] of [['Primera del gráfico',first],['Última comparable',last]]){const c=N('div');c.append(N('small',title),N('b',label(x)),N('small',fmtDate(x.date)));info.append(c)}box.append(info);if(row.delta!==null)box.append(N('p',row.label+' · '+(row.delta>=0?'+':'')+row.delta.toFixed(1)+(row.repChange?'% reps · últimas dos sesiones frente a las dos anteriores':'% estimado reciente'),row.cls));if(a.length<2)return;const ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg');svg.setAttribute('viewBox','0 0 320 116');svg.setAttribute('role','img');svg.setAttribute('aria-label','Evolución estimada del rendimiento');svg.style.width='100%';const min=Math.min(...a.map(x=>x.value)),max=Math.max(...a.map(x=>x.value)),pad=Math.max((max-min)*.15,max*.025),low=min-pad,high=max+pad;const pts=a.map((x,i)=>[12+i*296/(a.length-1),94-(x.value-low)/(high-low)*82]);const line=document.createElementNS(ns,'polyline');line.setAttribute('points',pts.map(x=>x.join(',')).join(' '));line.setAttribute('fill','none');line.setAttribute('stroke','#aa9aff');line.setAttribute('stroke-width','2.5');svg.append(line);pts.forEach(([x,y])=>{const c=document.createElementNS(ns,'circle');c.setAttribute('cx',x);c.setAttribute('cy',y);c.setAttribute('r','3');c.setAttribute('fill','#aa9aff');svg.append(c)});box.append(svg,N('p','Gráfico de la mejor serie por sesión según carga y reps, con 0–3 en reserva.','g113muted'))}
+function showHistory(){const root=E('g113history'),id=E('g113exercise').value;root.replaceChildren();chart114(id);if(!id){root.append(N('p','Sin entrenamientos registrados.','g113muted'));return}const hist=logsFor(id).slice().reverse();for(const {log,ex} of hist.slice(0,12)){const d=N('details',undefined,'g113detail');d.append(N('summary',fmtDate(log.date)+(ex.lead28?' · Fuerza 5–8':'')+(unverified24(ex)?' · Peso por mano sin confirmar':!comparableLoad(ex)?' · Registro anterior (unidad antigua)':'')+' · '+(ex.sets||[]).filter(s=>s.done&&s.feel!=='skipped').length+' series'));const table=N('table',undefined,'g113table'),h=N('tr');for(const x of ['Peso','Reps','RIR'])h.append(N('th',x));table.append(h);for(const s of ex.sets||[]){if(!s.done||s.feel==='skipped')continue;const tr=N('tr');for(const x of [id==='pushup'?'Corporal':unverified24(ex)||!comparableLoad(ex)?String(s.weight)+' kg (registro anterior)':formatWeight(id,+s.weight),String(s.reps),s.feel==='pain'?'Dolor':s.rir==null?'—':+s.rir===5?'5+':String(s.rir)])tr.append(N('td',x));table.append(tr)}d.append(table);root.append(d)}if(root.firstChild)root.firstChild.open=true;}
 E('g113exercise').onchange=showHistory;
 function progress(){
  const amounts=weeklyStats27(),list=E('g23counts');list.replaceChildren();
  for(const g of ALL_GROUPS){const li=N('li');li.append(N('span',GROUP_LABEL[g]),N('span',amounts[g].sets.toLocaleString('es-AR')+' · '+amounts[g].dates.size+(amounts[g].dates.size===1?' día':' días')));list.append(li)}
- const rows=trendRows(),comparable=rows.filter(x=>x.delta!==null),up=comparable.filter(x=>x.cls==='g113good').length,down=comparable.filter(x=>x.cls==='g113bad').length,flat=comparable.length-up-down,stuck=comparable.filter(x=>x.label==='Posible estancamiento').length;const verdict=!comparable.length?'Sin datos suficientes':up>down&&up>=flat?'Progresando':down>up&&down>=flat?'Rendimiento en descenso':stuck===comparable.length?'Posible estancamiento':'Rendimiento estable o mixto';E('g113verdict').textContent=verdict;E('g113verdict').className='g113status '+(verdict==='Progresando'?'g113good':verdict==='Rendimiento en descenso'?'g113bad':comparable.length?'g113flat':'g113neutral');E('g113verdictNote').textContent=!comparable.length?'Se necesitan 4 registros comparables del mismo ejercicio.':`${up} mejoran · ${flat} estables (${stuck} posible estancamiento) · ${down} bajan.`;E('g113sessions').textContent=db.logs.filter(l=>!l.manualCompletion).length;E('g113sets').textContent=effortSummary(db.logs.filter(l=>Date.now()-new Date(l.date).getTime()<=7*86400000)).near;E('g113sets').nextElementSibling.textContent='Series RIR 0–3 · 7 días';const root=E('g113trends'),other=E('g114otherRows');root.replaceChildren();other.replaceChildren();const sel=E('g113exercise'),old=sel.value,ids=[...new Set([...MAIN114,...db.logs.flatMap(l=>(l.exercises||[]).map(e=>e.id))])].filter(id=>EX[id]);sel.replaceChildren();for(const id of ids){const opt=N('option',EX[id].name);opt.value=id;sel.append(opt)}if(ids.includes(old))sel.value=old;function row114(x,parent){const r=N('button',undefined,'g113row g114row'),l=N('div'),b=x.latest||x.exposures.at(-1)?.best; r.type='button';l.append(N('b',EX[x.id].name),N('small',b?formatWeight(x.id,+b.weight)+' × '+b.reps+' reps · RIR '+(b.rir??'—'):'Sin registros'));const right=N('div',undefined,'g114right');right.append(N('span',x.label,'g113tag '+x.cls));if(x.delta!==null)right.append(N('small',(x.delta>=0?'+':'')+x.delta.toFixed(1)+'% est.',x.cls));r.append(l,right);r.onclick=()=>{sel.value=x.id;showHistory();sel.scrollIntoView({block:'start',behavior:'auto'})};parent.append(r)}for(const id of MAIN114){const x=rows.find(y=>y.id===id);if(x)row114(x,root)}for(const x of rows.filter(y=>!MAIN114.includes(y.id)))row114(x,other);if(!other.children.length)other.append(N('p','Aparecerán cuando los entrenes.','g113muted'));showHistory();E('g113bw').textContent=db.bodyweightLogs?.length?`Último: ${db.bodyweightLogs.at(-1).weight} kg`:'Sin registros'}
+ const rows=trendRows(),comparable=rows.filter(x=>x.delta!==null),up=comparable.filter(x=>x.cls==='g113good').length,down=comparable.filter(x=>x.cls==='g113bad').length,flat=comparable.length-up-down,stuck=comparable.filter(x=>x.label==='Posible estancamiento').length;const verdict=!comparable.length?'Sin datos suficientes':up>down&&up>=flat?'Progresando':down>up&&down>=flat?'Rendimiento en descenso':stuck===comparable.length?'Posible estancamiento':'Rendimiento estable o mixto';E('g113verdict').textContent=verdict;E('g113verdict').className='g113status '+(verdict==='Progresando'?'g113good':verdict==='Rendimiento en descenso'?'g113bad':comparable.length?'g113flat':'g113neutral');E('g113verdictNote').textContent=!comparable.length?'Se necesitan 4 registros comparables del mismo ejercicio.':`${up} mejoran · ${flat} estables (${stuck} posible estancamiento) · ${down} bajan.`;E('g113sessions').textContent=db.logs.filter(l=>!l.manualCompletion).length;E('g113sets').textContent=effortSummary(db.logs.filter(l=>Date.now()-new Date(l.date).getTime()<=7*86400000)).near;E('g113sets').nextElementSibling.textContent='Series RIR 0–3 · 7 días';const root=E('g113trends'),other=E('g114otherRows');root.replaceChildren();other.replaceChildren();const sel=E('g113exercise'),old=sel.value,ids=[...new Set([...MAIN114,...db.logs.flatMap(l=>(l.exercises||[]).map(e=>e.id))])].filter(id=>EX[id]);sel.replaceChildren();for(const id of ids){const opt=N('option',EX[id].name);opt.value=id;sel.append(opt)}if(ids.includes(old))sel.value=old;function row114(x,parent){const r=N('button',undefined,'g113row g114row'),l=N('div'),b=x.latest||x.exposures.at(-1)?.best; r.type='button';l.append(N('b',EX[x.id].name),N('small',b?formatWeight(x.id,+b.weight)+' × '+b.reps+' reps · RIR '+(b.rir??'—'):'Sin registros'));const right=N('div',undefined,'g114right');right.append(N('span',x.label,'g113tag '+x.cls));if(x.delta!==null)right.append(N('small',(x.delta>=0?'+':'')+x.delta.toFixed(1)+(x.repChange?'% reps':'% est.'),x.cls));r.append(l,right);r.onclick=()=>{sel.value=x.id;showHistory();sel.scrollIntoView({block:'start',behavior:'auto'})};parent.append(r)}for(const id of MAIN114){const x=rows.find(y=>y.id===id);if(x)row114(x,root)}for(const x of rows.filter(y=>!MAIN114.includes(y.id)))row114(x,other);if(!other.children.length)other.append(N('p','Aparecerán cuando los entrenes.','g113muted'));showHistory();E('g113bw').textContent=db.bodyweightLogs?.length?`Último: ${db.bodyweightLogs.at(-1).weight} kg`:'Sin registros'}
 function paintRecovery222(s,d){
  const root=E('g222recovery');root.replaceChildren();if(d)return;
  const active=sessionRegion222(s);
@@ -7927,7 +8015,7 @@ function homePaint(){
  s.items.forEach((it,i)=>{const id=resolved[i];if(!exerciseUnavailable(id)&&!movementHold23(id)){const g=directGroup(id);splitCount[g]=(splitCount[g]||0)+it[1]}});
  const parts=Object.entries(splitCount);
  E('routineFlag25').textContent=s.focus25&&parts.length>=2&&parts.length<=3?parts.map(([g,n])=>(GROUP_LABEL[g]||g)+' × '+n).join('  ·  '):'Rutina';
- const list=E('g113routine');list.replaceChildren();s.items.forEach((it,i)=>{const id=resolved[i],q={sets:it[1],min:it[2],max:it[3]},li=N('li');li.append(N('span',(EX[id]?.name||id)+(movementHold23(id)||exerciseUnavailable(id)?' · omitir':tech.pairs?.[id]?' · '+(tech.pairs[id].kind==='BI-SERIE'?'Biserie':'Superserie')+' '+tech.pairs[id].role:tech.drops.has(id)?' · Drop opcional':'')),N('span',`${q.sets} × ${q.min}–${q.max}`));list.append(li)});
+ const list=E('g113routine');list.replaceChildren();s.items.forEach((it,i)=>{const id=resolved[i],a=actualItem28(s,it,i,id),q={sets:a[1],min:a[2],max:a[3]},li=N('li');li.append(N('span',(EX[id]?.name||id)+(movementHold23(id)||exerciseUnavailable(id)?' · omitir':tech.pairs?.[id]?' · '+(tech.pairs[id].kind==='BI-SERIE'?'Biserie':'Superserie')+' '+tech.pairs[id].role:tech.drops.has(id)?' · Drop opcional':'')),N('span',`${q.sets} × ${q.min}–${q.max}`));list.append(li)});
  E('g113start').disabled=blocked;E('g113start').textContent=d?'CONTINUAR':blocked?'EN PAUSA':'ENTRENAR';
  E('g113discard').classList.toggle('g113hidden',!d);paintRecovery222(s,d);
 }
@@ -7988,7 +8076,7 @@ function prepare(){
  const unit=weightMeta(id).target,weightLabel=formatWeight(id,weight),pair=c.dataset.pairRole==='A'?' Prepará también el segundo ejercicio antes de empezar la biserie.':'';
  function finish(){c.dataset.warmupDone='1';c.classList.remove('w115pending');panel.hidden=true;saveDraft();refreshFocusMode();}
  if(!confirmed||!plan.length){
- panel.innerHTML=`<div class="w115steps">TRABAJO · RIR ${row.dataset.rirTarget||"2–3"}</div><h3>${curl24(id)?'Peso de una mancuerna':'Prepará la carga'}</h3><p>${curl24(id)?(known===null?'Probá liviano. Si usás dos de 9 kg, anotá 9.':('Una por mano. '+(+c.dataset.last24?'Última vez · '+(+c.dataset.last24)+' kg.':'Revisá la carga.'))):known!==null?(c.dataset.lastReps25&&+c.dataset.last24?'Última vez · '+formatWeight(id,+c.dataset.last24)+' × '+c.dataset.lastReps25+' reps.':'Confirmá el peso que vas a usar.'):'Probá primero con una carga liviana y controlada.'}${pair}</p>${c.dataset.objective26&&known!==null&&+c.dataset.planned26===known?'<p><strong>'+c.dataset.objective26+'</strong></p>':''}<label>Peso de trabajo (${unit})</label><input class="w115weight" type="number" inputmode="decimal" min="${isBar?0:0.5}" step="0.5" value="${weight??''}" placeholder="kg">${isBar?'<p>Sumá los discos de ambos lados. Ejemplo: 10 kg por lado = 20 kg. Barra sola = 0 kg.</p>':''}<button class="w115start" type="button">VER CALENTAMIENTO</button><button class="w115skip" type="button">Ya calenté / pasar a trabajo</button><p>El calentamiento no cuenta como serie de trabajo.</p>`;
+ panel.innerHTML=`<div class="w115steps">${c.dataset.lead28==="1"?"FUERZA":"TRABAJO"} · ${c.dataset.regularSets} × ${c.dataset.min}–${c.dataset.max} · RIR ${row.dataset.rirTarget||"2–3"}</div><h3>${curl24(id)?'Peso de una mancuerna':'Prepará la carga'}</h3><p>${curl24(id)?(known===null?'Probá liviano. Si usás dos de 9 kg, anotá 9.':('Una por mano. '+(+c.dataset.last24?'Última vez · '+(+c.dataset.last24)+' kg.':'Revisá la carga.'))):known!==null?(c.dataset.lastReps25&&+c.dataset.last24?'Última vez · '+formatWeight(id,+c.dataset.last24)+' × '+c.dataset.lastReps25+' reps.':'Confirmá el peso que vas a usar.'):'Probá primero con una carga liviana y controlada.'}${pair}</p>${c.dataset.objective26&&known!==null&&+c.dataset.planned26===known?'<p><strong>'+c.dataset.objective26+'</strong></p>':''}<label>Peso de trabajo (${unit})</label><input class="w115weight" type="number" inputmode="decimal" min="${isBar?0:0.5}" step="0.5" value="${weight??''}" placeholder="kg">${isBar?'<p>Sumá los discos de ambos lados. Ejemplo: 10 kg por lado = 20 kg. Barra sola = 0 kg.</p>':''}<button class="w115start" type="button">VER CALENTAMIENTO</button><button class="w115skip" type="button">Ya calenté / pasar a trabajo</button><p>El calentamiento no cuenta como serie de trabajo.</p>`;
  function applyWork24(w){for(const r of regularRows(c))if(!r.querySelector('.donebtn.on'))r.querySelector('.w').value=String(w)}
  panel.querySelector('.w115start').onclick=()=>{const raw=panel.querySelector('.w115weight').value,w=+raw;if(!raw.trim()||!recordedLoad(id,w)){toast('Revisá la carga de trabajo.');return;}c.dataset.warmupWeight=w;c.dataset.warmupConfirmed='1';c.dataset.warmupStep=0;applyWork24(w);work.dispatchEvent(new Event('input',{bubbles:true}));saveDraft();prepare();};
  panel.querySelector('.w115skip').onclick=()=>{const raw=panel.querySelector('.w115weight').value;if(!raw.trim()){applyWork24('')}else if(!recordedLoad(id,+raw)){toast('Revisá la carga de trabajo.');return}else{applyWork24(raw);work.dispatchEvent(new Event('input',{bubbles:true}));}finish();};return;
